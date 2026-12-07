@@ -1,0 +1,3091 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>DİJİTAL KASA: 60 DAKİKA | Kriptoloji Operasyonu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Rajdhani', 'system-ui', 'sans-serif'],
+            display: ['Orbitron', 'Share Tech Mono', 'monospace'],
+            mono: ['Share Tech Mono', 'monospace'],
+          },
+          colors: {
+            voidblack: '#020307',
+            deepvault: '#060913',
+          },
+          boxShadow: {
+            glowCyan: '0 0 28px rgba(34, 211, 238, 0.22)',
+            glowEmerald: '0 0 32px rgba(16, 185, 129, 0.28)',
+            glowRose: '0 0 32px rgba(244, 63, 94, 0.30)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #020307;
+      color: #e2e8f0;
+      font-family: 'Rajdhani', system-ui, sans-serif;
+      letter-spacing: 0.02em;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Matrix & Siber Terminal Tipografi Geliştirmeleri */
+    .font-display {
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+    }
+
+    .font-mono, code, pre, input {
+      font-family: 'Share Tech Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    /* Hareketli nokta yıldızlar arka plan tuvali */
+    #starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ultra-dark sinematik tarama çizgisi & derinlik katmanı */
+    .cyber-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(34, 211, 238, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(168, 85, 247, 0.18) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, rgba(2, 3, 7, 0.52) 68%, rgba(1, 2, 5, 0.86) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(34, 211, 238, 0.03) 0px,
+          rgba(34, 211, 238, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+    }
+
+    /* Yüzen Neon Kriptografi Simgeleri Katmanı */
+    .floating-neon-icons {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .neon-glyph {
+      position: absolute;
+      opacity: 0.44;
+      filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.85));
+      animation: floatGlyph 9s ease-in-out infinite;
+    }
+
+    .neon-glyph.magenta {
+      filter: drop-shadow(0 0 18px rgba(217, 70, 239, 0.85));
+      animation-duration: 11s;
+    }
+
+    .neon-glyph.emerald {
+      filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.85));
+      animation-duration: 10s;
+    }
+
+    @keyframes floatGlyph {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      33% {
+        transform: translate3d(24px, -34px, 0) rotate(12deg) scale(1.1);
+      }
+      66% {
+        transform: translate3d(-20px, -16px, 0) rotate(-9deg) scale(0.94);
+      }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes neonBorderPulse {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(34, 211, 238, 0.16), inset 0 0 18px rgba(34, 211, 238, 0.05);
+        border-color: rgba(34, 211, 238, 0.30);
+      }
+      50% {
+        box-shadow: 0 0 34px rgba(168, 85, 247, 0.24), inset 0 0 24px rgba(34, 211, 238, 0.10);
+        border-color: rgba(168, 85, 247, 0.45);
+      }
+    }
+
+    .spin-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .spin-reverse-slow {
+      animation: spinReverseSlow 18s linear infinite;
+    }
+
+    .neon-card-pulse {
+      animation: neonBorderPulse 5s ease-in-out infinite;
+    }
+
+    /* Ultra-dark cam kasa panelleri */
+    .vault-card {
+      background: linear-gradient(165deg, rgba(10, 15, 32, 0.88) 0%, rgba(4, 6, 15, 0.95) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 1rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.78), 0 0 24px rgba(34, 211, 238, 0.08);
+      min-width: 0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .vault-card:hover {
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.82), 0 0 28px rgba(34, 211, 238, 0.14);
+    }
+
+    .vault-subcard {
+      background: rgba(3, 6, 14, 0.90);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 0.75rem;
+      min-width: 0;
+    }
+
+    /* Dokunmatik uyumlu minimum yükseklik ve taşma güvenliği */
+    .touch-btn {
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+
+    .safe-wrap {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 5vw, 3.65rem);
+      line-height: 1.08;
+    }
+
+    /* Özel kaydırma çubuğu */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020307;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.25);
+      border-radius: 9999px;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.78; transform: scale(1.015); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.35s ease-in-out;
+    }
+
+    @keyframes scanBeam {
+      0% { transform: translateY(-100%); opacity: 0; }
+      50% { opacity: 0.7; }
+      100% { transform: translateY(250%); opacity: 0; }
+    }
+    .scan-beam {
+      animation: scanBeam 3.4s linear infinite;
+    }
+
+    .stage-neon-frame {
+      position: relative;
+      overflow: hidden;
+    }
+    .stage-neon-frame::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.85), rgba(217, 70, 239, 0.85), transparent);
+    }
+  </style>
+</head>
+<body class="bg-[#020307] text-slate-200 selection:bg-cyan-500/30 selection:text-cyan-100">
+  <!-- Sinematik Hareketli Neon Ağ & Nokta Yıldızlar -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-vignette" aria-hidden="true"></div>
+
+  <!-- Arka Planda Yüzen Hareketli Neon Kriptografi Simgeleri -->
+  <div class="floating-neon-icons" aria-hidden="true">
+    <!-- Kilit Simgesi -->
+    <svg class="neon-glyph w-14 h-14 text-cyan-400" style="top: 10%; left: 6%; animation-delay: 0s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+      <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      <circle cx="12" cy="16" r="1.4" fill="currentColor"></circle>
+    </svg>
+
+    <!-- Kalkan & Anahtar Simgesi -->
+    <svg class="neon-glyph magenta w-16 h-16 text-fuchsia-400" style="top: 18%; right: 7%; animation-delay: -3s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      <path d="M9 12l2 2 4-4"></path>
+    </svg>
+
+    <!-- Dönen Şifre Çarkı -->
+    <svg class="neon-glyph emerald w-20 h-20 text-emerald-400 spin-slow" style="bottom: 14%; left: 8%; animation-delay: -5s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+      <circle cx="12" cy="12" r="9" stroke-dasharray="3 2"></circle>
+      <circle cx="12" cy="12" r="5"></circle>
+      <path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1"></path>
+    </svg>
+
+    <!-- Kuantum / Devre Düğümü -->
+    <svg class="neon-glyph w-16 h-16 text-sky-400" style="bottom: 18%; right: 9%; animation-delay: -7s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M12 2v7M21 7l-6 3.5M3 7l6 3.5"></path>
+    </svg>
+
+    <!-- Kriptografik Anahtar Simgesi -->
+    <svg class="neon-glyph w-14 h-14 text-cyan-300" style="top: 48%; left: 3.5%; animation-delay: -2s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="7.5" cy="15.5" r="4.5"></circle>
+      <path d="M21 2l-9.6 9.6M15.5 7.5l3 3M18 5l2.5 2.5"></path>
+    </svg>
+
+    <!-- Çift Katmanlı Radar / Şifre Halkası -->
+    <svg class="neon-glyph magenta w-20 h-20 text-purple-400 spin-reverse-slow" style="top: 52%; right: 4%; animation-delay: -9s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+      <circle cx="12" cy="12" r="10" stroke-dasharray="2 3"></circle>
+      <circle cx="12" cy="12" r="6" stroke-dasharray="5 3"></circle>
+      <circle cx="12" cy="12" r="2" fill="currentColor"></circle>
+    </svg>
+
+    <!-- Hex / Veri Bloğu Simgesi -->
+    <svg class="neon-glyph emerald w-14 h-14 text-emerald-300" style="top: 7%; left: 46%; animation-delay: -4s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+      <line x1="12" y1="22.08" x2="12" y2="12"></line>
+    </svg>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 1. GÖRÜNÜM: PROFESYONEL SİBER OPERASYON MERKEZİ (ANA EKRAN)             -->
+  <!-- ======================================================================= -->
+  <div id="landing-view" class="relative z-10 min-h-screen flex flex-col justify-between px-3.5 sm:px-6 lg:px-8 py-4 sm:py-7 max-w-7xl mx-auto gap-6">
+    <!-- Üst Komuta & Telemetri Çubuğu -->
+    <header class="vault-card neon-card-pulse px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="relative w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center shadow-glowCyan shrink-0">
+          <svg class="w-5 h-5 text-cyan-300 spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="8" stroke-dasharray="4 2"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-mono text-[11px] sm:text-xs font-bold tracking-widest text-cyan-300 uppercase truncate drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]">
+            KRİPTOLOJİ OPERASYON MERKEZİ
+          </div>
+          <div class="text-[11px] text-slate-400 truncate">
+            Siber Arşiv Güvenlik Simülasyonu v3.0 · Neon Kriptografik Arayüz
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 font-mono text-[11px] text-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.25)]">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          DİNAMİK MOTOR: AKTİF
+        </span>
+        <button
+          type="button"
+          onclick="openGuideModal('ascii')"
+          class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/45 shadow-[0_0_16px_rgba(34,211,238,0.22)] transition cursor-pointer flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M7 9h10M7 13h6"></path>
+          </svg>
+          <span>Teknik Başvuru Terminali (ASCII &amp; Tablolar)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="space-y-6 sm:space-y-8">
+      <!-- Hero + Görev Telemetri Kartı -->
+      <div class="vault-card neon-card-pulse p-5 sm:p-8 lg:p-11 border border-cyan-400/35 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-fuchsia-500"></div>
+        <div class="absolute bottom-0 inset-x-0 h-[1px] bg-gradient-to-r from-fuchsia-500/50 via-emerald-400/60 to-transparent"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <!-- Sol: Başlık, Senaryo ve CTA -->
+          <div class="lg:col-span-7 space-y-4 sm:space-y-5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-[11px] font-mono text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.25)]">
+                KRİPTOLOJİ DERSİ PROJESİ
+              </span>
+              <span class="px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 text-[11px] font-mono text-fuchsia-200 shadow-[0_0_12px_rgba(217,70,239,0.22)]">
+                HER OTURUMDA RASTGELE ŞİFRELEME
+              </span>
+            </div>
+
+            <h1 class="font-display hero-title font-bold tracking-tight text-white drop-shadow-[0_0_24px_rgba(34,211,238,0.35)]">
+              DİJİTAL KASA:
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-emerald-300 mt-1">
+                60 DAKİKA
+              </span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-300/95 leading-relaxed safe-wrap">
+              Bir dijital arşiv kasasının otomatik acil durum kilitleme sistemi devreye girdi.
+              <strong class="text-cyan-200">Dijital Arşivin Güvenlik Sorumlusu</strong> olarak sistem tamamen mühürlenmeden önce beş kriptografik güvenlik katmanını aşmalı, her oturumda dinamik olarak üretilen şifreleri çözüp anahtar parçalarını birleştirmelisiniz.
+            </p>
+
+            <!-- Ana Eylem Butonları -->
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                id="btn-enter-vault"
+                class="touch-btn px-6 py-3.5 rounded-xl font-display font-bold text-xs sm:text-sm tracking-wide bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.45)] transition flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <svg class="w-4 h-4 shrink-0 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                </svg>
+                <span>SİSTEME BAĞLAN VE KASAYI BAŞLAT</span>
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onclick="openGuideModal('ascii')"
+                class="touch-btn px-5 py-3.5 rounded-xl font-semibold text-xs sm:text-sm bg-slate-900/90 hover:bg-slate-800 text-cyan-200 border border-cyan-500/35 hover:border-cyan-400/60 shadow-[0_0_16px_rgba(34,211,238,0.15)] transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Teknik Başvuru Terminali</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sağ: Hareketli Neon Kasa Çekirdek Halkası + Telemetri -->
+          <div class="lg:col-span-5 space-y-3 min-w-0">
+            <div class="vault-subcard p-4 sm:p-5 border border-cyan-400/30 shadow-[0_0_25px_rgba(34,211,238,0.12)] space-y-3.5 relative overflow-hidden">
+              <div class="flex items-center justify-between border-b border-slate-800/90 pb-2.5">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
+                  OPERASYON TELEMETRİSİ
+                </span>
+                <span class="font-mono text-[11px] text-emerald-400 font-bold">HAZIR</span>
+              </div>
+
+              <!-- Hareketli Neon Kasa Çekirdeği SVG -->
+              <div class="flex items-center justify-center py-2">
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                  <svg class="absolute inset-0 w-full h-full text-cyan-400/75 spin-slow drop-shadow-[0_0_10px_rgba(34,211,238,0.65)]" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.5" stroke-dasharray="10 6 2 6"></circle>
+                  </svg>
+                  <svg class="absolute inset-2 w-24 h-24 text-fuchsia-400/80 spin-reverse-slow drop-shadow-[0_0_10px_rgba(217,70,239,0.6)]" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="1.5" stroke-dasharray="16 8"></circle>
+                  </svg>
+                  <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-300/50 flex items-center justify-center shadow-[0_0_20px_rgba(34,211,238,0.35)]">
+                    <svg class="w-7 h-7 text-cyan-200 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <circle cx="12" cy="11" r="2"></circle>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-1 py-1 border-b border-slate-900">
+                  <span class="text-slate-400">Oyuncu Rolü</span>
+                  <span class="font-semibold text-white">Dijital Arşiv Güvenlik Sorumlusu</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-1 py-1 border-b border-slate-900">
+                  <span class="text-slate-400">Müdahale Penceresi</span>
+                  <span class="font-mono font-semibold text-amber-300">60:00 Dakika Geri Sayım</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-1 py-1 border-b border-slate-900">
+                  <span class="text-slate-400">Dinamik Şifreleme</span>
+                  <span class="font-mono font-semibold text-cyan-300">Rastgele Anahtar &amp; Tuz Üretimi</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-1 pt-0.5">
+                  <span class="text-slate-400">Bütünlük Doğrulama</span>
+                  <span class="font-mono font-semibold text-fuchsia-300">SHA-256 / ROT13 / XOR / Vigenère</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Güvenlik Katmanı Mimarisi -->
+      <section aria-label="Güvenlik Katmanları Mimarisi" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h2 class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-cyan-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+            5 Güvenlik Katmanı Mimarisi
+          </h2>
+          <span class="font-mono text-xs text-slate-400">Her katman bir anahtar parçası (A1–A4) üretir</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="vault-card p-4 border-cyan-500/25 hover:-translate-y-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-cyan-400 font-bold flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-cyan-300 spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                  </svg>
+                  KATMAN 01
+                </span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">ROT13</span>
+              </div>
+              <h3 class="font-semibold text-sm text-white mt-2">İlk Giriş</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Oturuma özel üretilen erişim protokolü metnini ROT13 kaydırmasıyla çözerek <strong class="text-cyan-300">A1</strong> parçasını alın.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-cyan-300/80 pt-2 border-t border-slate-900">Çıktı: Anahtar Parçası A1</div>
+          </div>
+
+          <div class="vault-card p-4 border-sky-500/25 hover:-translate-y-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-sky-400 font-bold flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-sky-300 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 7h6l4 10h6M4 17h6l4-10h6"></path>
+                  </svg>
+                  KATMAN 02
+                </span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">XOR</span>
+              </div>
+              <h3 class="font-semibold text-sm text-white mt-2">İkinci Kilit</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Rastgele seçilen 1 baytlık hex anahtarıyla şifrelenmiş veri yolunu XOR işleminden geçirerek <strong class="text-sky-300">A2</strong> parçasını çıkarın.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-sky-300/80 pt-2 border-t border-slate-900">Çıktı: Anahtar Parçası A2</div>
+          </div>
+
+          <div class="vault-card p-4 border-fuchsia-500/25 hover:-translate-y-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-fuchsia-400 font-bold flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-fuchsia-300 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  </svg>
+                  KATMAN 03
+                </span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-400/30">VİGENÈRE</span>
+              </div>
+              <h3 class="font-semibold text-sm text-white mt-2">Şifreli Not</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Çok alfabeli Vigenère anahtar kelimesini kullanarak şifreli güvenlik notunu çözün ve <strong class="text-fuchsia-300">A3</strong> parçasını elde edin.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-fuchsia-300/80 pt-2 border-t border-slate-900">Çıktı: Anahtar Parçası A3</div>
+          </div>
+
+          <div class="vault-card p-4 border-emerald-500/25 hover:-translate-y-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-emerald-400 font-bold flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-emerald-300 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                  KATMAN 04
+                </span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">SHA-256</span>
+              </div>
+              <h3 class="font-semibold text-sm text-white mt-2">Dosya Bütünlüğü</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Dinamik tuzlanmış günlük kayıtlarının SHA-256 özetlerini karşılaştırıp bozulmamış bloğu ve <strong class="text-emerald-300">A4</strong> parçasını bulun.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-emerald-300/80 pt-2 border-t border-slate-900">Çıktı: Anahtar Parçası A4</div>
+          </div>
+
+          <div class="vault-card p-4 border-amber-400/40 shadow-[0_0_24px_rgba(251,191,36,0.12)] hover:-translate-y-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-amber-400 font-bold flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-amber-300 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="8" cy="15" r="4"></circle>
+                    <path d="M11 12l9-9M17 6l3 3"></path>
+                  </svg>
+                  KATMAN 05
+                </span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/35">FİNAL KASA</span>
+              </div>
+              <h3 class="font-semibold text-sm text-white mt-2">Ana Kasa</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                ROT13 yönergesini çözün, <strong class="text-amber-300">SIBER GUVENLIK</strong> geçişini açarak ek anahtarı alın ve tüm anahtarları birleştirin.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-amber-300 pt-2 border-t border-slate-900">Çıktı: A5 + Final Birleşimi</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kriptografik İş Akışı & Kurallar -->
+      <section aria-label="Kriptografik İş Akışı" class="vault-card p-5 sm:p-6">
+        <h2 class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-slate-300 mb-3.5">
+          Kriptografik İş Akışı &amp; Operasyon Kuralları
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+          <div class="vault-subcard p-3.5 space-y-1.5">
+            <div class="font-mono font-bold text-cyan-300">01 // HER BÖLÜMDEN ANAHTAR</div>
+            <p class="text-slate-400 leading-relaxed">
+              İlk 4 güvenlik katmanının her biri çözüldüğünde kasadaki envantere o bölüme ait benzersiz bir anahtar (<strong>K1, K2, K3, K4</strong>) işlenir.
+            </p>
+          </div>
+          <div class="vault-subcard p-3.5 space-y-1.5">
+            <div class="font-mono font-bold text-amber-300">02 // ROT13 YÖNERGESİ &amp; SIBER GUVENLIK</div>
+            <p class="text-slate-400 leading-relaxed">
+              5. bölümde ROT13 yönergesini çözüp <strong>SIBER GUVENLIK</strong> anahtar sözcüğünü doğruladığınızda ek kasa anahtarı (<strong>K5</strong>) açığa çıkar.
+            </p>
+          </div>
+          <div class="vault-subcard p-3.5 space-y-1.5">
+            <div class="font-mono font-bold text-emerald-300">03 // FİNAL ANAHTAR BİRLEŞTİRME</div>
+            <p class="text-slate-400 leading-relaxed">
+              Elde ettiğiniz tüm anahtarları ROT13 yönergesindeki sıralamaya göre birleştirip doğruladığınızda arşiv kasasının kilidi açılır.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer class="vault-card px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>DİJİTAL KASA: 60 DAKİKA · Kriptoloji Operasyon Sistemi</span>
+      <span class="font-mono text-center sm:text-right">ROT13 · XOR · VİGENÈRE · SHA-256 · FİNAL ANAHTARI</span>
+    </footer>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 2. GÖRÜNÜM: AKTİF DİJİTAL KASA TERMİNALİ (OYUN EKRANI)                  -->
+  <!-- ======================================================================= -->
+  <div id="game-view" class="relative z-10 hidden min-h-screen flex-col justify-between">
+    <!-- Üst Komuta & Kasa Telemetri Çubuğu -->
+    <header class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4 pb-2">
+      <div class="vault-card px-3.5 py-3 sm:px-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Sol: Ana Sayfa Dönüşü & Başlık -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <button
+            type="button"
+            id="btn-back-home"
+            class="touch-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/70 transition flex items-center gap-1.5 cursor-pointer shrink-0"
+            title="Ana Sayfaya Dön"
+          >
+            <svg class="w-4 h-4 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            <span>Ana Sayfa</span>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h2 class="font-display text-sm sm:text-lg font-bold tracking-wide text-white truncate">
+                DİJİTAL KASA: 60 DAKİKA
+              </h2>
+              <span id="session-id-badge" class="px-2 py-0.5 text-[10px] font-mono font-semibold rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 shrink-0">
+                OTURUM #---
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate">
+              Dijital Arşiv Güvenlik Sorumlusu · Dinamik Kilit Kontrolü
+            </p>
+          </div>
+        </div>
+
+        <!-- Sağ: Geri Sayım ve Kontroller -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 60:00 Sayaç -->
+          <div id="timer-box" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#020307] border border-cyan-400/30 shrink-0">
+            <svg class="w-4 h-4 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2.5 2.5M9.5 2h5"></path>
+            </svg>
+            <div>
+              <div class="text-[9px] uppercase tracking-wider text-slate-500 font-semibold leading-none">Kapanmaya Kalan</div>
+              <div id="timer-display" class="font-mono text-sm sm:text-base font-bold text-cyan-300 leading-tight">60:00</div>
+            </div>
+          </div>
+
+          <button
+            id="btn-toggle-timer"
+            type="button"
+            class="touch-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/70 transition cursor-pointer"
+          >
+            Duraklat
+          </button>
+
+          <button
+            id="btn-simulate-timeout"
+            type="button"
+            class="touch-btn px-3 py-2 rounded-xl text-xs font-medium bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-400/30 transition cursor-pointer"
+            title="Sunum/Test için süreyi bitirip kilitlenme sonunu önizle"
+          >
+            Süreyi Bitir (Test)
+          </button>
+
+          <button
+            id="btn-open-notes"
+            type="button"
+            class="touch-btn px-3 py-2 rounded-xl text-xs font-medium bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 transition cursor-pointer"
+          >
+            Python Doğrulama &amp; Kriptoloji Notları
+          </button>
+
+          <button
+            id="btn-open-notes"
+            type="button"
+            class="touch-btn px-3 py-2 rounded-xl text-xs font-medium bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 transition cursor-pointer"
+          >
+            Teknik Başvuru Terminali (ASCII &amp; Tablolar)
+          </button>
+
+          <button
+            id="btn-reset-game"
+            type="button"
+            class="touch-btn px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 transition cursor-pointer"
+          >
+            Yeni Oturum
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Bölümlük Mobil Uyumlu Kasa İlerleme Çubuğu -->
+      <nav aria-label="Güvenlik Katmanları" class="mt-2.5 vault-card p-2 sm:p-2.5">
+        <div id="stage-stepper" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <!-- JS ile render edilir -->
+        </div>
+      </nav>
+    </header>
+
+    <!-- Orta Alan: Sol/Ana Kasa Çalışma Alanı + Sağ Anahtar Parçaları & Senaryo -->
+    <main class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+        <!-- Ana Görev & Kriptoloji Konsolu -->
+        <section class="lg:col-span-8 vault-card stage-neon-frame neon-card-pulse p-4 sm:p-7" id="stage-container">
+          <!-- JS ile render edilir -->
+        </section>
+
+        <!-- Yan Panel: Anahtar Parçaları Envanteri & Görev Özeti -->
+        <aside class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- Anahtar Parçaları Envanteri -->
+          <div class="vault-card stage-neon-frame p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0"></span>
+                <h3 class="font-display text-base font-bold text-white">Anahtar Kasası (Envanter)</h3>
+              </div>
+              <span id="fragments-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                0 / 4 Toplandı
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mb-3 leading-relaxed">
+              Her bölüm kendi çözümüyle bir anahtar parçası (A1–A4) üretir. 5. bölümde SIBER GUVENLIK girildiğinde A5 anahtarı açılır ve tüm anahtarlar birleştirilir.
+            </p>
+            <div id="fragments-inventory" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+              <!-- JS ile render edilir -->
+            </div>
+          </div>
+
+          <!-- Senaryo Özeti -->
+          <div class="vault-card p-4 sm:p-5">
+            <h3 class="font-display text-sm sm:text-base font-bold text-white mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              Acil Durum Protokolü
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-3">
+              Sistem kapanmadan önce 5 güvenlik katmanı geçilmeli ve Final Anahtarı doğrulanmalıdır.
+            </p>
+            <div class="vault-subcard p-3 text-xs text-slate-300 space-y-1.5">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Durum:</span>
+                <span id="sidebar-vault-status" class="font-mono text-cyan-300">KİLİT AKTİF</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Şifreleme Modu:</span>
+                <span class="font-mono text-slate-200">Dinamik Oturum</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Final Kuralı:</span>
+                <span class="font-mono text-amber-300">ROT13 Yönergesi</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 pb-5">
+      <div class="vault-card px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] sm:text-xs text-slate-500">
+        <span>DİJİTAL KASA: 60 DAKİKA · Kriptoloji Uygulaması</span>
+        <span class="font-mono text-center sm:text-right">ROT13 · XOR · VİGENÈRE · SHA-256 · FİNAL ANAHTARI</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SAHA KRİPTOGRAFİ & TEKNİK BAŞVURU TERMİNALİ (ASCII, ROT13, XOR, VİG)    -->
+  <!-- ======================================================================= -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+    <div class="vault-card max-w-4xl w-full max-h-[90vh] flex flex-col border border-cyan-400/25 overflow-hidden">
+      <!-- Üst Başlık Çubuğu -->
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6 sm:py-4 border-b border-slate-800 bg-[#040711] shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <h3 class="font-display text-base sm:text-xl font-bold text-white">Saha Kriptografi &amp; Teknik Başvuru Terminali</h3>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Çözümleri kendiniz hesaplamanız için ASCII, Hex, ROT13, XOR ve Vigenère veri tabloları</p>
+        </div>
+        <button
+          id="btn-close-guide"
+          type="button"
+          class="touch-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer"
+        >
+          Terminali Kapat
+        </button>
+      </div>
+
+      <!-- Sekme Seçici (Kitap Görünümü Yerine Siber Modül Sekmeleri) -->
+      <div class="flex flex-wrap gap-1.5 px-4 sm:px-6 pt-3 pb-2 border-b border-slate-800/80 bg-[#03050c] shrink-0" role="tablist">
+        <button type="button" data-ref-tab="ascii" onclick="switchReferenceTab('ascii')" class="ref-tab-btn touch-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer">
+          [01] ASCII &amp; HEX TABLOSU
+        </button>
+        <button type="button" data-ref-tab="rot13" onclick="switchReferenceTab('rot13')" class="ref-tab-btn touch-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer">
+          [02] ROT13 EŞLEŞME CETVELİ
+        </button>
+        <button type="button" data-ref-tab="xor" onclick="switchReferenceTab('xor')" class="ref-tab-btn touch-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer">
+          [03] XOR &amp; İKİLİ MANTIK
+        </button>
+        <button type="button" data-ref-tab="vigenere" onclick="switchReferenceTab('vigenere')" class="ref-tab-btn touch-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer">
+          [04] VİGENÈRE ALFABE MATRİSİ
+        </button>
+        <button type="button" data-ref-tab="python" onclick="switchReferenceTab('python')" class="ref-tab-btn touch-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer">
+          [05] PYTHON REFERANS KODU
+        </button>
+      </div>
+
+      <!-- Sekme İçerik Alanı -->
+      <div id="ref-tab-content" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <!-- JS ile dinamik tablo render edilir -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * RASTGELE OTURUM ÜRETİCİ (HER OTURUMDA FARKLI ŞİFRE/ANAHTAR)
+     * Her bölüm (1-4) kendi anahtarını (K1..K4) üretir; 5. bölümde ROT13 yönergesi
+     * çözülüp "SIBER GUVENLIK" girilince K5 anahtarı açığa çıkar ve tüm anahtarlar
+     * yönergedeki sıraya göre birleştirilerek oyun tamamlanır.
+     * =========================================================================
+     */
+    const FINAL_TRIGGER_PHRASE = "SIBER GUVENLIK";
+    const FINAL_MASTER_KEY = FINAL_TRIGGER_PHRASE;
+
+    const ROT13_PROTOCOL_POOL = [
+      "ARSIV_ERISIM",
+      "KASA_GIRIS",
+      "GUVENLIK_KAPI",
+      "SISTEM_ONAY",
+      "MERKEZ_KILIT",
+      "PROTOKOL_AC",
+      "VERI_KORUMA",
+      "SINIR_KAPISI"
+    ];
+
+    const XOR_KEY_POOL = [
+      0x13, 0x17, 0x1b, 0x1f, 0x23, 0x27, 0x2b, 0x2f,
+      0x33, 0x37, 0x3b, 0x3f, 0x43, 0x47, 0x4b, 0x55
+    ];
+
+    const VIGENERE_KEY_POOL = [
+      "KASA", "SIFRE", "KALKAN", "ZIRH", "GIZLI", "KILIT", "VATAN", "NOBET", "ARSIV", "ANAHTAR"
+    ];
+
+    /**
+     * ROT13 kaydırma şifreleme/çözümleme fonksiyonu (A-Z / a-z harflerini 13 adım kaydırır)
+     */
+    function applyROT13(input) {
+      return String(input || "").replace(/[A-Za-z]/g, (ch) => {
+        const base = ch <= "Z" ? 65 : 97;
+        return String.fromCharCode(((ch.charCodeAt(0) - base + 13) % 26) + base);
+      });
+    }
+
+    /**
+     * Bayt dizisini tek baytlık XOR anahtarıyla işler
+     */
+    function xorBytes(byteArray, keyByte) {
+      return (byteArray || []).map((b) => (Number(b) ^ Number(keyByte)) & 0xff);
+    }
+
+    /**
+     * Vigenère şifreleme fonksiyonu (yalnızca A-Z harflerini anahtar kaydırmasıyla şifreler)
+     */
+    function vigenereEncrypt(plainText, key) {
+      const cleanKey = String(key || "KASA").toUpperCase().replace(/[^A-Z]/g, "") || "KASA";
+      let keyIdx = 0;
+      let result = "";
+      for (const ch of String(plainText || "").toUpperCase()) {
+        if (ch >= "A" && ch <= "Z") {
+          const shift = cleanKey.charCodeAt(keyIdx % cleanKey.length) - 65;
+          const enc = ((ch.charCodeAt(0) - 65 + shift) % 26) + 65;
+          result += String.fromCharCode(enc);
+          keyIdx += 1;
+        } else {
+          result += ch;
+        }
+      }
+      return result;
+    }
+
+    /**
+     * Vigenère şifre çözme fonksiyonu
+     */
+    function vigenereDecrypt(cipherText, key) {
+      const cleanKey = String(key || "KASA").toUpperCase().replace(/[^A-Z]/g, "") || "KASA";
+      let keyIdx = 0;
+      let result = "";
+      for (const ch of String(cipherText || "").toUpperCase()) {
+        if (ch >= "A" && ch <= "Z") {
+          const shift = cleanKey.charCodeAt(keyIdx % cleanKey.length) - 65;
+          const dec = ((ch.charCodeAt(0) - 65 - shift + 26) % 26) + 65;
+          result += String.fromCharCode(dec);
+          keyIdx += 1;
+        } else {
+          result += ch;
+        }
+      }
+      return result;
+    }
+
+    /**
+     * Web Crypto API kullanarak UTF-8 metnin SHA-256 hex özetini hesaplar
+     */
+    async function computeSHA256(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(String(text || ""));
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function randomAlphaNumCode(len) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < len; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function normalizePhrase(str) {
+      return (str || "").trim().toUpperCase().replace(/\s+/g, " ");
+    }
+
+    /**
+     * Her oturumda 1-4. bölümler için farklı şifreler ve farklı K1-K4 anahtarları,
+     * 5. bölümde ise ROT13 yönergesi, "SIBER GUVENLIK" doğrulamasıyla açılan K5
+     * anahtarı ve bu 5 anahtarın yönergedeki sıraya göre birleşiminden oluşan
+     * birleşik final anahtarı üretir.
+     */
+    function generateDynamicSessionChallenge() {
+      const sessionTag = String(randomInt(100, 999));
+
+      // Her bölümde üretilen benzersiz anahtar parçaları: A1, A2, A3, A4 ve SIBER GUVENLIK sonrası A5
+      const fragmentMap = {
+        1: `A1-${randomAlphaNumCode(3)}`,
+        2: `A2-${randomAlphaNumCode(3)}`,
+        3: `A3-${randomAlphaNumCode(3)}`,
+        4: `A4-${randomAlphaNumCode(3)}`,
+        5: `A5-${randomAlphaNumCode(3)}`,
+      };
+
+      // 5. bölümde A1..A5 parçalarının hangi sırayla birleştirileceği (her oturumda farklı)
+      const orderedSlotIds = shuffleArray([1, 2, 3, 4, 5]);
+      const orderLabels = orderedSlotIds.map((id) => `A${id}`);
+      const expectedCombinedKey = orderLabels.map((lbl) => fragmentMap[Number(lbl.slice(1))]).join("-");
+
+      // 1. Bölüm (ROT13) dinamik içerik -> Çözülünce A1 anahtar parçası ortaya çıkar
+      const rotBase = pickRandom(ROT13_PROTOCOL_POOL);
+      const rotNum = String(randomInt(10, 99));
+      const rotPlain = `${rotBase}_${rotNum}`;
+      const rotCipher = applyROT13(rotPlain);
+
+      // 2. Bölüm (XOR) dinamik içerik -> Çözülünce A2 anahtar parçası ortaya çıkar
+      const xorKeyByte = pickRandom(XOR_KEY_POOL);
+      const xorKeyHex = "0x" + xorKeyByte.toString(16).toUpperCase().padStart(2, "0");
+      const xorPlain = `XOR_${randomAlphaNumCode(2)}${randomInt(10, 99)}`;
+      const xorPlainBytes = Array.from(xorPlain).map((ch) => ch.charCodeAt(0));
+      const xorCipherBytes = xorBytes(xorPlainBytes, xorKeyByte);
+      const xorCipherHexDisplay = xorCipherBytes
+        .map((b) => "0x" + b.toString(16).toUpperCase().padStart(2, "0"))
+        .join("  ");
+
+      // 3. Bölüm (Vigenère) dinamik içerik -> Çözülünce A3 anahtar parçası ortaya çıkar
+      const vigKey = pickRandom(VIGENERE_KEY_POOL);
+      const vigPlain = `NOT-${randomAlphaNumCode(2)}${randomInt(10, 99)}`;
+      const vigCipher = vigenereEncrypt(vigPlain, vigKey);
+
+      // 4. Bölüm (SHA-256) dinamik 4 aday paket -> Çözülünce A4 anahtar parçası ortaya çıkar
+      const validSuffix = `SHA${randomAlphaNumCode(2)}${randomInt(10, 99)}`;
+      const validPayload = `ARSIV_LOG_${sessionTag}:${validSuffix}`;
+
+      const decoySuffixes = new Set();
+      while (decoySuffixes.size < 3) {
+        const cand = `SHA${randomAlphaNumCode(2)}${randomInt(10, 99)}`;
+        if (cand !== validSuffix) decoySuffixes.add(cand);
+      }
+      const decoyList = Array.from(decoySuffixes);
+
+      const rawCandidates = [
+        {
+          id: "cand-a",
+          fileName: `arsiv_kayit_${sessionTag}_01.bin`,
+          payload: validPayload,
+          statusNote: "Merkez arşiv yedek bloğu #01",
+          isAuthentic: true,
+        },
+        {
+          id: "cand-b",
+          fileName: `arsiv_kayit_${sessionTag}_02.bin`,
+          payload: `ARSIV_LOG_${sessionTag}:${decoyList[0]}`,
+          statusNote: "İkincil yedek bloğu #02",
+          isAuthentic: false,
+        },
+        {
+          id: "cand-c",
+          fileName: `arsiv_kayit_${sessionTag}_03.bin`,
+          payload: `ARSIV_LOG_${sessionTag}:${decoyList[1]}`,
+          statusNote: "Geçici tampon bloğu #03",
+          isAuthentic: false,
+        },
+        {
+          id: "cand-d",
+          fileName: `arsiv_kayit_${sessionTag}_04.bin`,
+          payload: `ARSIV_LOG_${sessionTag}:${decoyList[2]}`,
+          statusNote: "Denetim günlüğü bloğu #04",
+          isAuthentic: false,
+        },
+      ];
+      const shaCandidates = shuffleArray(rawCandidates);
+
+      // 5. Bölüm (Final ROT13 Yönergesi + SIBER GUVENLIK + A1..A5 Birleştirme)
+      const finalPlainDirective = `MUHUR KODU: SIBER GUVENLIK | BIRLESTIRME SIRASI: ${orderLabels.join(" -> ")}`;
+      const finalRot13Directive = applyROT13(finalPlainDirective).replace(/\bA([1-5])\b/g, "A$1");
+
+      const stages = [
+        {
+          id: 1,
+          code: "BÖLÜM 1",
+          title: "İlk Giriş",
+          method: "ROT13",
+          fragmentId: 1,
+          fragmentCode: "A1",
+          fragmentValue: fragmentMap[1],
+          fragmentLabel: "Anahtar Parçası A1",
+          cipherDisplay: rotCipher,
+          expectedAnswer: rotPlain,
+          brief:
+            "Arşiv giriş kapısının ön kilit katmanı devrede. Bu oturuma özel ROT13 şifreli erişim kodunu çözün; bölüm sonunda A1 anahtar parçası ortaya çıkacaktır.",
+          hint1:
+            "Bu bölümde otomatik çözücü kapalıdır. Üst menüdeki 'Teknik Başvuru Terminali'ni açıp [02] ROT13 Eşleşme Cetveli sekmesine geçin; şifreli metindeki her harfin 13 adım karşısındaki harfi tek tek eşleştirin.",
+          hint2:
+            "Alt çizgi (_) ve rakamlar (0–9) ROT13 işleminde değişmez, olduğu gibi kalır. Örneğin N ↔ A, E ↔ R, F ↔ S harflerine dönüşür. Bulduğunuz metni aşağıdaki doğrulama kutusuna yazın.",
+        },
+        {
+          id: 2,
+          code: "BÖLÜM 2",
+          title: "İkinci Kilit",
+          method: "XOR",
+          fragmentId: 2,
+          fragmentCode: "A2",
+          fragmentValue: fragmentMap[2],
+          fragmentLabel: "Anahtar Parçası A2",
+          cipherDisplay: xorCipherHexDisplay,
+          expectedAnswer: xorPlain,
+          xorKeyByte,
+          xorKeyHex,
+          xorCipherBytes,
+          brief: `İkinci katman donanım veri yolundaki ${xorCipherBytes.length} baytlık sinyali ${xorKeyHex} anahtarıyla XOR şifreliyor. Çözümü bulup A2 anahtar parçasını elde edin.`,
+          hint1:
+            `Her şifreli hex baytı (${xorCipherHexDisplay.split("  ")[0]} vb.) önce 8 bitlik ikili (binary) sayıya çevirin ve ${xorKeyHex} anahtar baytıyla bit bit XOR (aynı bitler 0, farklı bitler 1) işlemine sokun.`,
+          hint2:
+            "Elde ettiğiniz 8 bitlik ikili sonucu ondalık (Decimal) veya Hex değere dönüştürün; ardından Teknik Başvuru Terminalindeki [01] ASCII & Hex Tablosundan bu sayıya karşılık gelen karakteri bulup sırayla birleştirin.",
+        },
+        {
+          id: 3,
+          code: "BÖLÜM 3",
+          title: "Şifreli Not",
+          method: "Vigenère Cipher",
+          fragmentId: 3,
+          fragmentCode: "A3",
+          fragmentValue: fragmentMap[3],
+          fragmentLabel: "Anahtar Parçası A3",
+          cipherDisplay: vigCipher,
+          expectedAnswer: vigPlain,
+          vigenereKey: vigKey,
+          brief: `Acil durum notundaki doğrulama kodu Vigenère şifresiyle korunuyor (Oturum anahtarı: '${vigKey}'). Notu çözün ve A3 anahtar parçasını açığa çıkarın.`,
+          hint1:
+            `Teknik Başvuru Terminalinde [04] Vigenère Alfabe Matrisini açın. Anahtar kelimeniz '${vigKey}' harflerini şifreli metindeki harflerin altına sırayla yazın (tire '-' ve rakamlar anahtar sırasını ilerletmez).`,
+          hint2:
+            "Her harf için formül: Çözülen = (ŞifreliHarfSırası - AnahtarHarfSırası + 26) mod 26 (A=0, B=1 ... Z=25). Örneğin şifreli harf ve anahtar harf indekslerini tablodan çıkarıp düz metin harfini bulun.",
+        },
+        {
+          id: 4,
+          code: "BÖLÜM 4",
+          title: "Dosya Bütünlüğü",
+          method: "SHA-256",
+          fragmentId: 4,
+          fragmentCode: "A4",
+          fragmentValue: fragmentMap[4],
+          fragmentLabel: "Anahtar Parçası A4",
+          cipherDisplay: "",
+          expectedAnswer: validSuffix,
+          shaCandidates,
+          brief:
+            "Hedef SHA-256 özetiyle eşleşen gerçek arşiv bloğunu tespit edin ve ':' sonrasındaki bütünlük kodunu girerek A4 anahtar parçasını kasaya alın.",
+          hint1:
+            "Yukarıdaki 'Hedef SHA-256 Özeti' başlığındaki 64 karakterlik onaltılık (hex) diziyi inceleyin ve aşağıdaki 4 arşiv bloğunun SHA-256 özetleriyle karakter karakter karşılaştırın.",
+          hint2:
+            "Özetleri birebir aynı olan tek bloğu bulduğunuzda, o bloğun veri satırındaki iki nokta (:) işaretinden hemen sonra gelen kodu (ör. SHAxxxx) kopyalayıp doğrulama kutusuna yapıştırın.",
+        },
+        {
+          id: 5,
+          code: "BÖLÜM 5",
+          title: "Ana Kasa",
+          method: "ROT13 Yönergesi + SIBER GUVENLIK + Birleştirme",
+          fragmentId: 5,
+          fragmentCode: "A5",
+          fragmentValue: fragmentMap[5],
+          fragmentLabel: "Anahtar Parçası A5",
+          cipherDisplay: finalRot13Directive,
+          expectedAnswer: expectedCombinedKey,
+          finalPlainDirective,
+          finalRot13Directive,
+          targetSlotOrder: orderedSlotIds,
+          brief:
+            "Önce ROT13 ile şifrelenmiş yönergeyi çözün; ardından 'SIBER GUVENLIK' mühür kodunu girerek A5 anahtarını ortaya çıkarın ve tüm anahtarları (A1–A5) yönergedeki sırayla birleştirip kasayı açın.",
+          hint1:
+            "Adım 5A'da yer alan ROT13 Yönergesini Teknik Başvuru Terminalindeki [02] ROT13 Eşleşme Cetveli ile harf harf çözün ve çözdüğünüz tam cümleyi Adım 5A kutusuna yazıp onaylayın.",
+          hint2:
+            "Yönerge onaylandıktan sonra Adım 5B'de mühür ifadesini girerek A5 anahtarını açın; son olarak Adım 5C'de yönergede yazan A1–A5 sırasına göre anahtarları tire (-) ile birleştirip girin.",
+        },
+      ];
+
+      return {
+        sessionTag,
+        fragmentMap,
+        targetSlotOrder: orderedSlotIds,
+        expectedCombinedKey,
+        stages,
+      };
+    }
+
+    /**
+     * =========================================================================
+     * UYGULAMA DURUMU (STATE)
+     * =========================================================================
+     */
+    const TOTAL_SECONDS = 60 * 60;
+
+    let state = {
+      currentView: "landing", // "landing" | "game"
+      hasStartedOnce: false,
+      sessionData: null,
+      activeStage: 1,
+      unlockedUpTo: 1,
+      completedStages: [],
+      collectedFragments: {},
+      secondsRemaining: TOTAL_SECONDS,
+      isTimerPaused: false,
+      isVaultUnlocked: false,
+      isTimeExpired: false,
+      targetSha256: "",
+      candidateHashes: {},
+      selectedShaCandidateId: null,
+      // Bölüm 5 alt adımları:
+      // step5Phase: 1 -> ROT13 yönergesi çözme | 2 -> "SIBER GUVENLIK" girme (A5 açılır) | 3 -> A1..A5 birleştirme
+      step5Phase: 1,
+      rot13DirectiveSolved: false,
+      sealKeyUnlocked: false,
+      assemblyOrder: [1, 2, 3, 4, 5],
+      manualCombinedInput: "",
+      hintLevel: 0,
+      feedback: null,
+    };
+
+    let timerIntervalId = null;
+
+    /**
+     * =========================================================================
+     * YENİ OTURUM BAŞLATMA VE SHA-256 ÖZETLERİNİN HESAPLANMASI
+     * =========================================================================
+     */
+    async function initializeFreshSession(preserveView = false) {
+      const challenge = generateDynamicSessionChallenge();
+
+      state = {
+        ...state,
+        sessionData: challenge,
+        activeStage: 1,
+        unlockedUpTo: 1,
+        completedStages: [],
+        collectedFragments: {},
+        secondsRemaining: TOTAL_SECONDS,
+        isTimerPaused: false,
+        isVaultUnlocked: false,
+        isTimeExpired: false,
+        targetSha256: "",
+        candidateHashes: {},
+        selectedShaCandidateId: null,
+        step5Phase: 1,
+        rot13DirectiveSolved: false,
+        sealKeyUnlocked: false,
+        assemblyOrder: [1, 2, 3, 4, 5],
+        manualCombinedInput: "",
+        hintLevel: 0,
+        feedback: null,
+      };
+
+      const sessionBadge = document.getElementById("session-id-badge");
+      if (sessionBadge) sessionBadge.textContent = `OTURUM #${challenge.sessionTag}`;
+
+      const pauseBtn = document.getElementById("btn-toggle-timer");
+      if (pauseBtn) pauseBtn.textContent = "Duraklat";
+
+      const statusEl = document.getElementById("sidebar-vault-status");
+      if (statusEl) {
+        statusEl.textContent = "KİLİT AKTİF";
+        statusEl.className = "font-mono text-cyan-300";
+      }
+
+      updateTimerUI();
+      if (!preserveView || state.currentView === "game") {
+        renderAll();
+      }
+
+      const stage4 = challenge.stages[3];
+      const hashMap = {};
+      let authenticHash = "";
+      for (const cand of stage4.shaCandidates) {
+        const digest = await computeSHA256(cand.payload);
+        hashMap[cand.id] = digest;
+        if (cand.isAuthentic) authenticHash = digest;
+      }
+
+      if (state.sessionData && state.sessionData.sessionTag === challenge.sessionTag) {
+        state.candidateHashes = hashMap;
+        state.targetSha256 = authenticHash;
+        stage4.cipherDisplay = authenticHash;
+        if (state.currentView === "game" && state.activeStage === 4 && !state.isVaultUnlocked && !state.isTimeExpired) {
+          renderStagePanel();
+        }
+      }
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      const landingEl = document.getElementById("landing-view");
+      const gameEl = document.getElementById("game-view");
+
+      if (viewName === "landing") {
+        landingEl.classList.remove("hidden");
+        gameEl.classList.add("hidden");
+        gameEl.classList.remove("flex");
+      } else {
+        landingEl.classList.add("hidden");
+        gameEl.classList.remove("hidden");
+        gameEl.classList.add("flex");
+        if (!state.hasStartedOnce) {
+          state.hasStartedOnce = true;
+          startTimerLoop();
+        }
+        renderAll();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * =========================================================================
+     * SAYAÇ YÖNETİMİ VE SÜRE DOLDU (GAME OVER) TETİKLEYİCİSİ
+     * =========================================================================
+     */
+    function formatTime(totalSec) {
+      const clamped = Math.max(0, totalSec);
+      const mins = Math.floor(clamped / 60);
+      const secs = clamped % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const displayEl = document.getElementById("timer-display");
+      const boxEl = document.getElementById("timer-box");
+      if (!displayEl || !boxEl) return;
+
+      displayEl.textContent = formatTime(state.secondsRemaining);
+      boxEl.classList.remove("border-cyan-400/30", "border-amber-400/50", "border-rose-500/60", "animate-pulse-glow");
+      displayEl.classList.remove("text-cyan-300", "text-amber-300", "text-rose-400");
+
+      if (state.isTimeExpired || state.secondsRemaining <= 120) {
+        boxEl.classList.add("border-rose-500/60", "animate-pulse-glow");
+        displayEl.classList.add("text-rose-400");
+      } else if (state.secondsRemaining <= 600) {
+        boxEl.classList.add("border-amber-400/50");
+        displayEl.classList.add("text-amber-300");
+      } else {
+        boxEl.classList.add("border-cyan-400/30");
+        displayEl.classList.add("text-cyan-300");
+      }
+    }
+
+    function triggerTimeoutLockdown() {
+      state.secondsRemaining = 0;
+      state.isTimeExpired = true;
+      state.isTimerPaused = true;
+      updateTimerUI();
+
+      const statusEl = document.getElementById("sidebar-vault-status");
+      if (statusEl) {
+        statusEl.textContent = "MÜHÜRLENDİ (SÜRE DOLDU)";
+        statusEl.className = "font-mono text-rose-400";
+      }
+      renderAll();
+    }
+
+    function startTimerLoop() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(() => {
+        if (state.currentView !== "game" || state.isTimerPaused || state.isVaultUnlocked || state.isTimeExpired) {
+          return;
+        }
+        if (state.secondsRemaining > 0) {
+          state.secondsRemaining -= 1;
+          updateTimerUI();
+          if (state.secondsRemaining === 0) {
+            triggerTimeoutLockdown();
+          }
+        }
+      }, 1000);
+    }
+
+    /**
+     * =========================================================================
+     * BÖLÜM İLERLEME VE ANAHTAR PARÇALARI
+     * =========================================================================
+     */
+    function setFeedback(type, message) {
+      state.feedback = { type, message };
+      renderStagePanel();
+    }
+
+    function selectStage(stageId) {
+      if (state.isTimeExpired) return;
+      if (stageId > state.unlockedUpTo && !state.completedStages.includes(stageId)) {
+        setFeedback(
+          "error",
+          `Bölüm ${stageId} henüz kilitli. Önceki güvenlik katmanını tamamlayarak kilit açma izni alın.`
+        );
+        return;
+      }
+      state.activeStage = stageId;
+      state.hintLevel = 0;
+      state.feedback = null;
+      renderAll();
+    }
+
+    function completeStage(stageId) {
+      const stages = state.sessionData.stages;
+      const stage = stages.find((s) => s.id === stageId);
+      if (!stage) return;
+
+      if (!state.completedStages.includes(stageId)) {
+        state.completedStages.push(stageId);
+      }
+
+      if (stageId < 5) {
+        if (stage.fragmentId && stage.fragmentValue) {
+          state.collectedFragments[stage.fragmentId] = stage.fragmentValue;
+        }
+        state.unlockedUpTo = Math.max(state.unlockedUpTo, stageId + 1);
+        state.feedback = {
+          type: "success",
+          message: `Bölüm ${stageId} (${stage.title}) çözüldü! ${stage.fragmentCode} anahtar parçası (${stage.fragmentValue}) ortaya çıktı ve Anahtar Kasasına eklendi.`,
+        };
+      } else {
+        state.isVaultUnlocked = true;
+        const statusEl = document.getElementById("sidebar-vault-status");
+        if (statusEl) {
+          statusEl.textContent = "ERİŞİME AÇIK";
+          statusEl.className = "font-mono text-emerald-300";
+        }
+        state.feedback = {
+          type: "success",
+          message: `Tüm anahtarlar yönergedeki sırayla birleştirildi (${state.sessionData.expectedCombinedKey})! Dijital Kasa açıldı.`,
+        };
+      }
+
+      renderAll();
+    }
+
+    function buildAssembledPhrase(orderArray) {
+      return orderArray
+        .map((fragId) => state.collectedFragments[fragId] || `[A${fragId}]`)
+        .join("-");
+    }
+
+    /**
+     * =========================================================================
+     * ARAYÜZ RENDER FONKSİYONLARI
+     * =========================================================================
+     */
+    function renderStepper() {
+      const container = document.getElementById("stage-stepper");
+      if (!container || !state.sessionData) return;
+
+      container.innerHTML = state.sessionData.stages.map((st) => {
+        const isDone = state.completedStages.includes(st.id);
+        const isActive = state.activeStage === st.id && !state.isVaultUnlocked && !state.isTimeExpired;
+        const isLocked = (st.id > state.unlockedUpTo && !isDone) || state.isTimeExpired;
+
+        let cardClass = "bg-[#050814]/90 border-slate-800 text-slate-300 hover:border-cyan-500/40";
+        let badgeText = state.isTimeExpired ? "MÜHÜRLÜ" : isLocked ? "KİLİTLİ" : isDone ? "TAMAM" : "AÇIK";
+        let badgeClass = state.isTimeExpired
+          ? "bg-rose-950/60 text-rose-300 border-rose-500/35"
+          : isLocked
+          ? "bg-slate-900 text-slate-500 border-slate-800"
+          : isDone
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35"
+          : "bg-cyan-500/15 text-cyan-300 border-cyan-400/30";
+
+        if (isActive) {
+          cardClass = "bg-cyan-500/15 border-cyan-400 text-white shadow-glowCyan";
+          badgeClass = "bg-cyan-400/25 text-cyan-200 border-cyan-300/50";
+          badgeText = "AKTİF";
+        } else if (isDone && !state.isTimeExpired) {
+          cardClass = "bg-emerald-950/35 border-emerald-500/35 text-emerald-100 hover:border-emerald-400/60";
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectStage(${st.id})"
+            ${state.isTimeExpired ? "disabled" : ""}
+            class="touch-btn text-left p-2.5 rounded-xl border transition flex flex-col justify-between gap-1 ${
+              state.isTimeExpired ? "cursor-not-allowed opacity-80" : "cursor-pointer"
+            } ${cardClass}"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold tracking-wider opacity-80">${st.code}</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-mono font-semibold border ${badgeClass}">
+                ${badgeText}
+              </span>
+            </div>
+            <div class="font-semibold text-xs sm:text-sm truncate">${st.title}</div>
+            <div class="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">${st.method}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderFragmentsInventory() {
+      const container = document.getElementById("fragments-inventory");
+      const badge = document.getElementById("fragments-count-badge");
+      if (!container || !badge || !state.sessionData) return;
+
+      const collectedCount = Object.keys(state.collectedFragments).length;
+      badge.textContent = `${collectedCount} / 5 Anahtar`;
+
+      const allFragmentStages = state.sessionData.stages.filter((s) => s.fragmentId !== null);
+      container.innerHTML = allFragmentStages.map((st) => {
+        const val = state.collectedFragments[st.fragmentId];
+        const hasIt = Boolean(val);
+        const noteText = st.id === 5 ? "SIBER GUVENLIK sonrası açılır" : `Bölüm ${st.id} · ${st.method}`;
+
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-xl border ${
+            hasIt
+              ? "bg-emerald-950/30 border-emerald-400/35"
+              : "bg-[#03050c] border-slate-800/90"
+          }">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold truncate ${hasIt ? "text-emerald-200" : "text-slate-400"}">
+                ${st.fragmentLabel} (${st.fragmentCode})
+              </div>
+              <div class="text-[11px] text-slate-500 truncate">${noteText}</div>
+            </div>
+            <div class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg shrink-0 ${
+              hasIt
+                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+                : "bg-slate-900 text-slate-600 border border-slate-800"
+            }">
+              ${hasIt ? val : "???"}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFeedbackBanner() {
+      if (!state.feedback) return "";
+      const { type, message } = state.feedback;
+      const styles =
+        type === "success"
+          ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-200"
+          : type === "error"
+          ? "bg-rose-500/15 border-rose-400/40 text-rose-200 animate-shake"
+          : "bg-cyan-500/15 border-cyan-400/40 text-cyan-200";
+
+      return `
+        <div role="status" class="mt-4 p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm font-medium flex items-start gap-2.5 safe-wrap ${styles}">
+          <span class="font-mono font-bold shrink-0">${type === "success" ? "[OK]" : type === "error" ? "[HATA]" : "[BİLGİ]"}</span>
+          <span>${message}</span>
+        </div>
+      `;
+    }
+
+    /**
+     * Süre Doldu (Game Over) Ekranı: SÜRE DOLDU - KASA KİLİTLENDİ
+     */
+    function renderVaultTimeoutScreen() {
+      const breachedCount = state.completedStages.length;
+      const elapsedSeconds = TOTAL_SECONDS - state.secondsRemaining;
+      const recoveredKeys = Object.values(state.collectedFragments);
+
+      return `
+        <div class="text-center py-4 sm:py-8 space-y-5 sm:space-y-6">
+          <div class="w-16 h-16 rounded-2xl bg-rose-500/15 border border-rose-500/50 flex items-center justify-center mx-auto shadow-glowRose animate-pulse-glow">
+            <svg class="w-9 h-9 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+
+          <div class="space-y-2.5">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/45">
+              KRİTİK ALARM · MÜDAHALE SÜRESİ TÜKENDİ
+            </span>
+
+            <div class="my-3 p-4 sm:p-6 rounded-2xl bg-[#040103] border border-rose-500/45 shadow-glowRose max-w-xl mx-auto">
+              <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-rose-400/85 mb-1">
+                OTOMATİK GÜVENLİK PROTOKOLÜ DEVREDE
+              </div>
+              <div class="font-display text-2xl sm:text-4xl font-extrabold tracking-wider text-rose-400 safe-wrap">
+                SÜRE DOLDU — KASA KİLİTLENDİ
+              </div>
+            </div>
+
+            <h2 class="font-display text-lg sm:text-xl font-bold text-white">
+              Dijital Arşiv Erişime Mühürlendi
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed safe-wrap">
+              60 dakikalık acil müdahale süresi içinde tüm kriptografik katmanlar ve anahtar birleştirme tamamlanamadığı için kasa kilitlendi.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl mx-auto text-left">
+            <div class="vault-subcard p-3.5 border-rose-500/25">
+              <div class="text-[11px] text-slate-500">Aşılan Katman</div>
+              <div class="font-mono text-sm sm:text-base font-bold text-rose-300 mt-0.5">${breachedCount} / 5 Katman</div>
+            </div>
+            <div class="vault-subcard p-3.5 border-rose-500/25">
+              <div class="text-[11px] text-slate-500">Toplanan Anahtarlar</div>
+              <div class="font-mono text-xs sm:text-sm font-bold text-amber-300 mt-0.5 safe-wrap">${
+                recoveredKeys.length ? recoveredKeys.join(" · ") : "Yok"
+              }</div>
+            </div>
+            <div class="vault-subcard p-3.5 border-rose-500/25">
+              <div class="text-[11px] text-slate-500">Geçen Süre</div>
+              <div class="font-mono text-sm sm:text-base font-bold text-rose-400 mt-0.5">${formatTime(elapsedSeconds)}</div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="initializeFreshSession(true)"
+              class="touch-btn px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 shadow-glowCyan transition cursor-pointer"
+            >
+              Yeni Oturum Başlat (Farklı Anahtarlarla Tekrar Dene)
+            </button>
+            <button
+              type="button"
+              onclick="switchView('landing')"
+              class="touch-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 transition cursor-pointer"
+            >
+              Ana Sayfaya Dön
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Bölüm sonu zafer ekranı: Toplanan A1–A5 anahtarlarını ve birleştirilmiş final anahtarını gösterir
+     */
+    function renderVaultVictoryScreen() {
+      const elapsedSeconds = TOTAL_SECONDS - state.secondsRemaining;
+      const orderedKeyList = state.sessionData.targetSlotOrder
+        .map((id) => `A${id}: ${state.sessionData.fragmentMap[id]}`)
+        .join(" | ");
+
+      return `
+        <div class="text-center py-4 sm:py-8 space-y-5 sm:space-y-6">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center mx-auto shadow-glowEmerald">
+            <svg class="w-9 h-9 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M20 6L9 17l-5-5"></path>
+            </svg>
+          </div>
+
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              ARŞİV ERİŞİME AÇILDI · OPERASYON BAŞARILI
+            </span>
+
+            <div class="my-3 p-4 sm:p-6 rounded-2xl bg-[#02040a] border border-emerald-400/40 shadow-glowEmerald max-w-xl mx-auto">
+              <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-emerald-400/80 mb-1">
+                BİRLEŞTİRİLMİŞ FİNAL KASA ANAHTARI
+              </div>
+              <div class="font-display text-2xl sm:text-4xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-cyan-200 to-emerald-400 select-all safe-wrap">
+                ${state.sessionData.expectedCombinedKey}
+              </div>
+            </div>
+
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+              Dijital Arşiv Kasası Başarıyla Açıldı!
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed safe-wrap">
+              ROT13 yönergesini çözdünüz, <strong class="text-cyan-300">${FINAL_MASTER_KEY}</strong> mühür kodunu doğrulayarak <strong class="text-emerald-300">${state.sessionData.fragmentMap[5]}</strong> (A5) anahtarını açığa çıkardınız ve tüm anahtarları doğru sırayla birleştirdiniz.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl mx-auto text-left">
+            <div class="vault-subcard p-3.5 sm:col-span-2">
+              <div class="text-[11px] text-slate-500">Birleştirilen Anahtar Zinciri (A1–A5)</div>
+              <div class="font-mono text-xs font-bold text-emerald-300 mt-0.5 safe-wrap">${orderedKeyList}</div>
+            </div>
+            <div class="vault-subcard p-3.5">
+              <div class="text-[11px] text-slate-500">Tamamlama Süresi</div>
+              <div class="font-mono text-sm sm:text-base font-bold text-amber-300 mt-0.5">${formatTime(elapsedSeconds)}</div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="initializeFreshSession(true)"
+              class="touch-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer"
+            >
+              Yeni Oturum Başlat (Farklı Anahtarlarla)
+            </button>
+            <button
+              type="button"
+              onclick="switchView('landing')"
+              class="touch-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 transition cursor-pointer"
+            >
+              Ana Sayfaya Dön
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Her bölümün etkileşimli analiz araçları:
+     * Otomatik şifre çözücüler kaldırıldı; oyuncu Teknik Başvuru Terminalini (ASCII, ROT13, XOR, Vigenère tabloları)
+     * kullanarak çözümü kendisi hesaplar ve doğrulama kutusuna girer.
+     */
+    function renderStageInteractiveWorkbench(stage) {
+      if (stage.id === 1) {
+        const cipherCharsHtml = stage.cipherDisplay.split("").map((ch, i) => `
+          <div class="px-2.5 py-2 rounded-lg bg-[#030712] border border-cyan-500/35 shadow-[0_0_12px_rgba(34,211,238,0.16)] text-center min-w-[34px]">
+            <div class="text-[9px] font-mono text-slate-500">#${i + 1}</div>
+            <div class="font-mono text-sm sm:text-base font-bold text-cyan-300">${ch}</div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="vault-subcard p-4 sm:p-5 border border-cyan-400/30 shadow-[0_0_24px_rgba(34,211,238,0.12)] space-y-4 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="relative w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center shrink-0">
+                  <svg class="w-8 h-8 text-cyan-300 spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9" stroke-dasharray="4 2"></circle>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                  </svg>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    ROT13 ŞİFRE ÇARKI · KATMAN 01 ANALİZ MODÜLÜ
+                  </div>
+                  <p class="text-xs text-slate-400">
+                    Şifreli erişim dizisindeki her harfi +13 / -13 adım kaydırarak düz metni çıkarın.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="openGuideModal('rot13')"
+                class="touch-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/45 shadow-[0_0_15px_rgba(34,211,238,0.2)] transition cursor-pointer shrink-0 flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                <span>ROT13 Cetvelini Aç</span>
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800/80">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                Karakter Blok Ayrıştırması (${stage.cipherDisplay.length} Karakter)
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${cipherCharsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (stage.id === 2) {
+        const bytesListHtml = stage.xorCipherBytes.map((b, idx) => {
+          const hexStr = "0x" + b.toString(16).toUpperCase().padStart(2, "0");
+          const binStr = b.toString(2).padStart(8, "0");
+          return `
+            <div class="p-3 rounded-xl bg-[#030712] border border-sky-500/35 shadow-[0_0_14px_rgba(56,189,248,0.14)] flex flex-col justify-between gap-1.5 font-mono">
+              <div class="flex items-center justify-between text-[10px] text-slate-500">
+                <span>SİNYAL #${idx + 1}</span>
+                <span class="text-sky-400">⊕ ${stage.xorKeyHex}</span>
+              </div>
+              <div class="text-sm sm:text-base text-amber-300 font-bold tracking-wider">${hexStr}</div>
+              <div class="text-[10px] text-slate-400 bg-slate-900/90 px-2 py-0.5 rounded border border-slate-800 text-center">
+                ${binStr}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="vault-subcard p-4 sm:p-5 border border-sky-400/30 shadow-[0_0_24px_rgba(56,189,248,0.12)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center shrink-0">
+                  <svg class="w-7 h-7 text-sky-300 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 7h6l4 10h6M4 17h6l4-10h6"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-xs font-bold uppercase tracking-wider text-sky-300">
+                    XOR MANTIK KAPISI · SABİT ANAHTAR: ${stage.xorKeyHex} (${stage.xorKeyByte.toString(2).padStart(8, "0")})
+                  </div>
+                  <p class="text-xs text-slate-400 mt-0.5">
+                    Her baytı ${stage.xorKeyHex} anahtarıyla bit düzeyinde XOR işlemine sokup çıkan ASCII karakterini tablodan bulun.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="openGuideModal('ascii')"
+                class="touch-btn px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/45 shadow-[0_0_15px_rgba(56,189,248,0.2)] transition cursor-pointer shrink-0 flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M7 9h10M7 13h6"></path>
+                </svg>
+                <span>ASCII &amp; XOR Tablosunu Aç</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${bytesListHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      if (stage.id === 3) {
+        let keyCursor = 0;
+        const alignedHtml = stage.cipherDisplay.split("").map((ch) => {
+          const isLetter = ch >= "A" && ch <= "Z";
+          const kChar = isLetter ? stage.vigenereKey[keyCursor++ % stage.vigenereKey.length] : "—";
+          return `
+            <div class="px-2.5 py-2 rounded-lg bg-[#030712] border ${isLetter ? "border-fuchsia-500/40 shadow-[0_0_12px_rgba(217,70,239,0.16)]" : "border-slate-800"} text-center min-w-[40px]">
+              <div class="font-mono text-sm font-bold text-fuchsia-300">${ch}</div>
+              <div class="text-[9px] font-mono text-slate-500 my-0.5">↓</div>
+              <div class="font-mono text-xs font-bold ${isLetter ? "text-cyan-300" : "text-slate-600"}">${kChar}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="vault-subcard p-4 sm:p-5 border border-fuchsia-400/30 shadow-[0_0_24px_rgba(217,70,239,0.12)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/40 flex items-center justify-center shrink-0">
+                  <svg class="w-7 h-7 text-fuchsia-300 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  </svg>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="font-mono text-xs font-bold uppercase tracking-wider text-fuchsia-300">
+                    VİGENÈRE ÇOK ALFABELİ MATRİS · ANAHTAR: ${stage.vigenereKey}
+                  </div>
+                  <p class="text-xs text-slate-400">
+                    Üst satır şifreli harfi, alt satır ise eşleşen anahtar harfini gösterir (sembol ve rakamlarda anahtar ilerlemez).
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="openGuideModal('vigenere')"
+                class="touch-btn px-4 py-2 rounded-xl text-xs font-semibold bg-fuchsia-500/20 hover:bg-fuchsia-500/30 text-fuchsia-200 border border-fuchsia-400/45 shadow-[0_0_15px_rgba(217,70,239,0.2)] transition cursor-pointer shrink-0 flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4 text-fuchsia-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16v16H4zM4 10h16M10 4v16"></path>
+                </svg>
+                <span>Vigenère Matrisini Aç</span>
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800/80">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                Şifreli Harf / Anahtar Harf Hizalama Şeridi
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${alignedHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (stage.id === 4) {
+        const candidatesHtml = stage.shaCandidates.map((cand, idx) => {
+          const h = state.candidateHashes[cand.id] || "Hesaplanıyor...";
+
+          return `
+            <div class="p-3.5 rounded-xl border bg-[#030712] border-emerald-500/25 hover:border-emerald-400/50 transition shadow-[0_0_14px_rgba(16,185,129,0.08)]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 font-mono text-[10px] font-bold text-emerald-300 shrink-0">
+                    BLOK #0${idx + 1}
+                  </span>
+                  <div class="font-mono text-xs sm:text-sm font-bold text-white safe-wrap">${cand.payload}</div>
+                </div>
+                <div class="text-[11px] font-mono text-slate-400 shrink-0">${cand.fileName}</div>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-slate-800/90 font-mono text-[10px] sm:text-[11px] text-slate-400 break-all">
+                <span class="text-emerald-400/80 font-bold">SHA-256:</span> <span class="text-slate-200 select-all">${h}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="vault-subcard p-4 sm:p-5 border border-emerald-400/30 shadow-[0_0_24px_rgba(16,185,129,0.12)] space-y-3.5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-emerald-300 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-300">
+                  KRİPTOGRAFİK BÜTÜNLÜK TARAYICISI · SHA-256 ÖZET DOĞRULAMA
+                </div>
+                <p class="text-xs text-slate-400">
+                  Aşağıdaki 4 bloktan hangisinin SHA-256 özeti hedef özetle birebir eşleşiyorsa ':' sonrasındaki kodu girin.
+                </p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#02040a] border border-amber-400/45 shadow-[0_0_18px_rgba(251,191,36,0.14)]">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-mono text-amber-300 font-bold uppercase">Hedef SHA-256 Özeti (64 Hex Karakter)</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">DOĞRULANMIŞ KAYIT</span>
+              </div>
+              <div class="font-mono text-[10px] sm:text-xs text-amber-100 break-all select-all">
+                ${state.targetSha256 || "Web Crypto SHA-256 hesaplanıyor..."}
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${candidatesHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      if (stage.id === 5) {
+        const assembledPreview = buildAssembledPhrase(state.assemblyOrder);
+
+        // Yan yana gösterilecek anahtar kartları (A1..A4 her zaman, A5 SIBER GUVENLIK girildikten sonra görünür)
+        const keysSideBySideHtml = [1, 2, 3, 4, 5].map((id) => {
+          const val = state.collectedFragments[id];
+          const unlocked = Boolean(val);
+          return `
+            <div class="p-2.5 rounded-xl border text-center transition ${
+              unlocked
+                ? "bg-emerald-950/40 border-emerald-400/45 shadow-[0_0_14px_rgba(16,185,129,0.18)]"
+                : "bg-[#020307] border-slate-800"
+            }">
+              <div class="font-mono text-[10px] font-bold ${unlocked ? "text-emerald-300" : "text-slate-500"}">
+                ANAHTAR A${id}
+              </div>
+              <div class="font-mono text-xs sm:text-sm font-bold mt-1 ${unlocked ? "text-white" : "text-slate-600"}">
+                ${unlocked ? val : "KİLİTLİ"}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const slotsHtml = state.assemblyOrder.map((fragId, idx) => {
+          const rawFrag = state.collectedFragments[fragId];
+          const fragText = rawFrag || `[A${fragId}]`;
+
+          return `
+            <div class="p-2.5 sm:p-3 rounded-xl border bg-[#030712] border-cyan-500/25 hover:border-cyan-400/45 transition flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-full bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center font-mono text-xs font-bold text-cyan-300 shrink-0">
+                  ${idx + 1}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-mono text-sm font-bold text-white truncate">${fragText}</div>
+                  <div class="text-[11px] text-slate-400 truncate">Anahtar A${fragId}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="moveAssemblySlot(${idx}, -1)"
+                  aria-label="Yukarı Taşı"
+                  class="touch-btn w-9 h-9 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700/70 hover:border-cyan-400/40 text-xs font-mono text-slate-200 cursor-pointer flex items-center justify-center transition"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  onclick="moveAssemblySlot(${idx}, 1)"
+                  aria-label="Aşağı Taşı"
+                  class="touch-btn w-9 h-9 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700/70 hover:border-cyan-400/40 text-xs font-mono text-slate-200 cursor-pointer flex items-center justify-center transition"
+                >
+                  ↓
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="space-y-4">
+            <!-- Ana Kasa 3 Aşamalı Kilit Çekirdeği Göstergesi -->
+            <div class="vault-subcard p-3.5 sm:p-4 border border-amber-400/35 shadow-[0_0_22px_rgba(251,191,36,0.12)] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                  <svg class="absolute inset-0 w-full h-full text-amber-400/80 spin-slow" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="3" stroke-dasharray="14 8"></circle>
+                  </svg>
+                  <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-xs font-bold uppercase tracking-wider text-amber-300">
+                    ANA KASA ÇEKİRDEK KİLİDİ · 3 KATMANLI DOĞRULAMA
+                  </div>
+                  <p class="text-xs text-slate-400">
+                    5A: ROT13 Yönergesi → 5B: Mühür İfadesi (A5) → 5C: A1–A5 Birleştirme
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono text-[11px] shrink-0">
+                <span class="px-2 py-1 rounded border ${state.rot13DirectiveSolved ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40" : "bg-amber-500/15 text-amber-300 border-amber-400/35"}">5A</span>
+                <span class="text-slate-600">→</span>
+                <span class="px-2 py-1 rounded border ${state.sealKeyUnlocked ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40" : "bg-slate-900 text-slate-400 border-slate-800"}">5B</span>
+                <span class="text-slate-600">→</span>
+                <span class="px-2 py-1 rounded border bg-slate-900 text-slate-400 border-slate-800">5C</span>
+              </div>
+            </div>
+
+            <!-- Adım 5A: ROT13 Yönergesini Manuel Çözümleme -->
+            <div class="vault-subcard p-3.5 sm:p-4 border ${
+              state.rot13DirectiveSolved ? "border-emerald-400/35" : "border-amber-400/35"
+            } space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                  Adım 5A · ROT13 Şifreli Yönerge
+                </span>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openGuideModal('rot13')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/30 cursor-pointer"
+                  >
+                    ROT13 Cetveli
+                  </button>
+                  <span class="text-[11px] font-mono ${
+                    state.rot13DirectiveSolved ? "text-emerald-300" : "text-amber-300"
+                  }">
+                    ${state.rot13DirectiveSolved ? "YÖNERGE ÇÖZÜLDÜ" : "ADIM 1/3"}
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-[#020307] font-mono text-xs text-amber-300 safe-wrap select-all">
+                ROT13 Yönerge: ${stage.finalRot13Directive}
+              </div>
+
+              <div>
+                <label for="final-rot13-input" class="block text-xs text-slate-400 mb-1">
+                  Çözdüğünüz Yönerge Metnini Tam Olarak Yazın
+                </label>
+                <input
+                  id="final-rot13-input"
+                  type="text"
+                  autocomplete="off"
+                  value="${state.rot13DirectiveSolved ? stage.finalPlainDirective : ""}"
+                  placeholder="ROT13 cetveliyle çözdüğünüz tam yönergeyi yazın..."
+                  class="touch-btn w-full px-3 py-2 rounded-lg bg-[#020307] border border-slate-700 focus:border-amber-400 focus:outline-none font-mono text-xs uppercase text-amber-200 placeholder:text-slate-600"
+                />
+              </div>
+
+              <div class="flex justify-end">
+                <button
+                  type="button"
+                  onclick="confirmRot13Directive()"
+                  class="touch-btn px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/40 transition cursor-pointer"
+                >
+                  ${state.rot13DirectiveSolved ? "Yönerge Onaylandı ✓" : "Çözülen Yönergeyi Doğrula"}
+                </button>
+              </div>
+            </div>
+
+            <!-- Adım 5B: "SIBER GUVENLIK" Mühür Kodu ile A5 Anahtarını Açma -->
+            <div class="vault-subcard p-3.5 sm:p-4 border ${
+              state.sealKeyUnlocked ? "border-emerald-400/35" : "border-cyan-500/25"
+            } space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                  Adım 5B · Mühür Kodu &amp; A5 Anahtarı
+                </span>
+                <span class="text-[11px] font-mono ${
+                  state.sealKeyUnlocked ? "text-emerald-300" : "text-slate-400"
+                }">
+                  ${state.sealKeyUnlocked ? "A5 ANAHTARI AÇILDI" : "ADIM 2/3"}
+                </span>
+              </div>
+
+              <p class="text-xs text-slate-400">
+                Yönergede belirtilen mühür ifadesini girin; doğrulandığında <strong class="text-cyan-300">A5</strong> anahtarı ortaya çıkacak ve tüm anahtarlar (A1–A5) yan yana görüntülenecektir.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="seal-phrase-input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Mühür kodunu yazın..."
+                  class="touch-btn flex-1 px-4 py-2 rounded-xl bg-[#020307] border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-sm uppercase text-white placeholder:text-slate-600"
+                />
+                <button
+                  type="button"
+                  onclick="submitSealPhrase()"
+                  class="touch-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer shrink-0"
+                >
+                  Mührü Doğrula &amp; A5'i Aç
+                </button>
+              </div>
+
+              <!-- Toplanan Anahtarlar Yan Yana (A1..A5) -->
+              <div class="pt-2">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                  Elde Edilen Anahtarlar (Yan Yana Görünüm)
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  ${keysSideBySideHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Adım 5C: Anahtarları Yönergedeki Sırayla Birleştirme -->
+            <div class="vault-subcard p-3.5 sm:p-4 border border-slate-800 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                  Adım 5C · Anahtarları Birleştirme (Final Anahtarı)
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">ADIM 3/3</span>
+              </div>
+
+              <p class="text-xs text-slate-400">
+                A1–A5 anahtarlarını ↑ / ↓ ile yönergedeki sıraya getirin ve birleşik kodu (tire ile ayrılmış biçimde) doğrulayın.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${slotsHtml}
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#020307] border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <span class="text-xs text-slate-400">Sıralanan Parça Birleşimi:</span>
+                <span class="font-mono text-sm sm:text-base font-bold text-emerald-300 safe-wrap">${assembledPreview}</span>
+              </div>
+
+              <div>
+                <label for="final-combined-key-input" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Birleştirilmiş Final Anahtarını Yazın (Örn: A3-XXX-A1-XXX-...)
+                </label>
+                <input
+                  id="final-combined-key-input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Birleştirilmiş final anahtarını girin..."
+                  oninput="state.manualCombinedInput = this.value"
+                  value="${state.manualCombinedInput}"
+                  class="touch-btn w-full px-4 py-2.5 rounded-xl bg-[#020307] border border-slate-700 focus:border-emerald-400 focus:outline-none font-mono text-sm uppercase text-white placeholder:text-slate-600"
+                />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    function renderStagePanel() {
+      const container = document.getElementById("stage-container");
+      if (!container || !state.sessionData) return;
+
+      if (state.isTimeExpired) {
+        container.innerHTML = renderVaultTimeoutScreen();
+        return;
+      }
+
+      if (state.isVaultUnlocked) {
+        container.innerHTML = renderVaultVictoryScreen();
+        return;
+      }
+
+      const stage = state.sessionData.stages.find((s) => s.id === state.activeStage) || state.sessionData.stages[0];
+      const isStageCompleted = state.completedStages.includes(stage.id);
+      const progressPct = Math.round((state.completedStages.length / 5) * 100);
+
+      const stageThemeMap = {
+        1: { accent: "cyan", badge: "bg-cyan-500/20 text-cyan-300 border-cyan-400/40", boxBorder: "border-cyan-400/40 shadow-[0_0_20px_rgba(34,211,238,0.14)]", text: "text-cyan-300" },
+        2: { accent: "sky", badge: "bg-sky-500/20 text-sky-300 border-sky-400/40", boxBorder: "border-sky-400/40 shadow-[0_0_20px_rgba(56,189,248,0.14)]", text: "text-sky-300" },
+        3: { accent: "fuchsia", badge: "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/40", boxBorder: "border-fuchsia-400/40 shadow-[0_0_20px_rgba(217,70,239,0.14)]", text: "text-fuchsia-300" },
+        4: { accent: "emerald", badge: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", boxBorder: "border-emerald-400/40 shadow-[0_0_20px_rgba(16,185,129,0.14)]", text: "text-emerald-300" },
+        5: { accent: "amber", badge: "bg-amber-500/20 text-amber-300 border-amber-400/40", boxBorder: "border-amber-400/40 shadow-[0_0_20px_rgba(251,191,36,0.14)]", text: "text-amber-300" },
+      };
+      const theme = stageThemeMap[stage.id] || stageThemeMap[1];
+
+      const inputSectionHtml =
+        stage.id === 5
+          ? `
+            <div class="mt-5 pt-4 border-t border-slate-800/90 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div class="text-xs text-slate-400 safe-wrap">
+                Birleştirilen Anahtar: <strong class="font-mono text-cyan-300">${buildAssembledPhrase(state.assemblyOrder)}</strong>
+              </div>
+              <button
+                type="button"
+                onclick="submitFinalVaultKey()"
+                class="touch-btn px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 transition shadow-glowEmerald cursor-pointer shrink-0"
+              >
+                Anahtarları Birleştir &amp; Kasayı Aç
+              </button>
+            </div>
+          `
+          : `
+            <form onsubmit="handleStageAnswerSubmit(event, ${stage.id})" class="mt-5 pt-4 border-t border-slate-800/90">
+              <label for="stage-answer-input" class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Çözüm Kodunu Girin (${stage.method}) → Ödül: <span class="text-emerald-300">${stage.fragmentCode}</span>
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="stage-answer-input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Çözülen kodu buraya yazın..."
+                  class="touch-btn flex-1 px-4 py-2.5 rounded-xl bg-[#020307] border border-cyan-500/35 focus:border-cyan-400 focus:shadow-[0_0_18px_rgba(34,211,238,0.22)] focus:outline-none font-mono text-sm text-white placeholder:text-slate-600 transition"
+                />
+                <button
+                  type="submit"
+                  class="touch-btn px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 text-slate-950 transition shadow-glowCyan cursor-pointer shrink-0"
+                >
+                  Kilidi Doğrula &amp; Anahtar Al
+                </button>
+              </div>
+            </form>
+          `;
+
+      const nextStageButtonHtml =
+        isStageCompleted && stage.id < 5
+          ? `
+            <div class="mt-4 flex justify-end">
+              <button
+                type="button"
+                onclick="selectStage(${stage.id + 1})"
+                class="touch-btn w-full sm:w-auto px-5 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 shadow-[0_0_18px_rgba(16,185,129,0.2)] transition cursor-pointer"
+              >
+                Sonraki Bölüme Geç (Bölüm ${stage.id + 1}) →
+              </button>
+            </div>
+          `
+          : "";
+
+      // Kademeli ipucu kutuları (cevap vermeden yönlendirir)
+      let hintsHtml = "";
+      if (state.hintLevel >= 1) {
+        hintsHtml += `
+          <div class="mt-3.5 p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/40 shadow-[0_0_18px_rgba(251,191,36,0.12)] text-xs sm:text-sm text-amber-100 leading-relaxed space-y-2 safe-wrap">
+            <div><strong class="text-amber-300">İpucu 1 (Kavramsal Yönlendirme):</strong> ${stage.hint1}</div>
+            ${
+              state.hintLevel >= 2
+                ? `<div class="pt-2 border-t border-amber-400/20"><strong class="text-cyan-300">İpucu 2 (Yöntem &amp; Araç Kullanımı):</strong> ${stage.hint2}</div>`
+                : `
+                  <div class="pt-1">
+                    <button
+                      type="button"
+                      onclick="advanceStageHint()"
+                      class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/40 transition cursor-pointer"
+                    >
+                      2. İpucunu Göster (Yöntem Desteği)
+                    </button>
+                  </div>
+                `
+            }
+          </div>
+        `;
+      }
+
+      const hintButtonLabel =
+        state.hintLevel === 0
+          ? "İpucu İste (1/2)"
+          : state.hintLevel === 1
+          ? "2. İpucunu Aç (2/2)"
+          : "İpuçlarını Gizle";
+
+      container.innerHTML = `
+        <!-- Kasa Kilit Açılma İlerleme Çubuğu -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+            <span>KASA BÜTÜNLÜK KİLİDİ ÇÖZÜLME ORANI</span>
+            <span class="${theme.text} font-bold">%${progressPct} (${state.completedStages.length}/5 KATMAN)</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+            <div class="h-full bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-emerald-400 transition-all duration-500" style="width: ${progressPct}%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-800/80">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold border ${theme.badge}">
+                ${stage.code}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/35">
+                Yöntem: ${stage.method}
+              </span>
+              ${
+                isStageCompleted
+                  ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">✓ KATMAN AŞILDI</span>`
+                  : ""
+              }
+            </div>
+            <h2 class="font-display text-lg sm:text-2xl font-bold text-white mt-2">
+              ${stage.title}
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onclick="advanceStageHint()"
+            class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 shadow-[0_0_14px_rgba(251,191,36,0.16)] transition cursor-pointer shrink-0 flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>${hintButtonLabel}</span>
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-base text-slate-300 leading-relaxed mt-3.5 safe-wrap">
+          ${stage.brief}
+        </p>
+
+        ${
+          stage.id !== 4 && stage.id !== 5
+            ? `
+              <div class="mt-3.5 p-3.5 sm:p-4 rounded-xl bg-[#02040a] border ${theme.boxBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-2 relative overflow-hidden">
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                  <span class="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">Kasa Şifreli Veri:</span>
+                </div>
+                <code class="font-mono text-sm sm:text-lg font-bold ${theme.text} tracking-wider safe-wrap select-all">
+                  ${stage.cipherDisplay}
+                </code>
+              </div>
+            `
+            : ""
+        }
+
+        ${hintsHtml}
+
+        <div class="mt-4">
+          ${renderStageInteractiveWorkbench(stage)}
+        </div>
+
+        ${renderFeedbackBanner()}
+        ${inputSectionHtml}
+        ${nextStageButtonHtml}
+      `;
+    }
+
+    function renderAll() {
+      renderStepper();
+      renderFragmentsInventory();
+      renderStagePanel();
+    }
+
+    /**
+     * =========================================================================
+     * ETKİLEŞİMLİ ARAÇ HANDLER'LARI (SPOILER İÇERMEZ)
+     * =========================================================================
+     */
+    function advanceStageHint() {
+      if (state.hintLevel < 2) {
+        state.hintLevel += 1;
+      } else {
+        state.hintLevel = 0;
+      }
+      renderStagePanel();
+    }
+
+    function confirmRot13Directive() {
+      if (state.isTimeExpired || !state.sessionData) return;
+      const inputEl = document.getElementById("final-rot13-input");
+      const raw = (inputEl ? inputEl.value : "").trim();
+      const stage5 = state.sessionData.stages[4];
+
+      const userNormalized = raw.toUpperCase().replace(/\s+/g, " ").trim();
+      const expectedDecoded = stage5.finalPlainDirective.toUpperCase().replace(/\s+/g, " ").trim();
+
+      if (userNormalized === expectedDecoded) {
+        state.rot13DirectiveSolved = true;
+        state.step5Phase = Math.max(state.step5Phase, 2);
+        setFeedback(
+          "success",
+          `ROT13 yönergesi doğru çözüldü! Şimdi mühür kodunu ("SIBER GUVENLIK") girerek A5 anahtarını ortaya çıkarın.`
+        );
+      } else {
+        setFeedback(
+          "error",
+          "Yazdığınız metin çözülmüş yönergeyle eşleşmiyor. ROT13 Eşleşme Cetvelini kullanarak harfleri tek tek çevirin (rakamlar ve semboller değişmez)."
+        );
+      }
+    }
+
+    function submitSealPhrase() {
+      if (state.isTimeExpired || !state.sessionData) return;
+      if (!state.rot13DirectiveSolved) {
+        setFeedback(
+          "error",
+          "Önce Adım 5A'daki ROT13 yönergesini çözüp onaylamalısınız."
+        );
+        return;
+      }
+
+      const inputEl = document.getElementById("seal-phrase-input");
+      const raw = (inputEl ? inputEl.value : "").trim().toUpperCase().replace(/\s+/g, " ");
+
+      if (raw === FINAL_MASTER_KEY) {
+        const stage5 = state.sessionData.stages[4];
+        state.sealKeyUnlocked = true;
+        state.collectedFragments[5] = stage5.fragmentValue;
+        state.step5Phase = 3;
+        setFeedback(
+          "success",
+          `"${FINAL_MASTER_KEY}" mühürü doğrulandı! ${stage5.fragmentValue} (A5) anahtarı açıldı; tüm anahtarlar (A1–A5) aşağıda yan yana listelendi.`
+        );
+      } else {
+        setFeedback(
+          "error",
+          "Mühür ifadesi eşleşmedi. Yönergedeki iki kelimelik güvenlik ifadesini kontrol edin."
+        );
+      }
+    }
+
+    function submitFinalVaultKey() {
+      if (state.isTimeExpired || !state.sessionData) return;
+      for (let i = 1; i <= 4; i++) {
+        if (!state.collectedFragments[i]) {
+          setFeedback(
+            "error",
+            `Final birleştirme için önce Bölüm ${i} (A${i}) anahtar parçasını elde etmelisiniz.`
+          );
+          return;
+        }
+      }
+
+      if (!state.rot13DirectiveSolved) {
+        setFeedback("error", "Önce Adım 5A'daki ROT13 yönergesini çözüp onaylayın.");
+        return;
+      }
+
+      if (!state.sealKeyUnlocked || !state.collectedFragments[5]) {
+        setFeedback("error", "Önce Adım 5B'de mühür ifadesini girerek A5 anahtarını açığa çıkarın.");
+        return;
+      }
+
+      const inputEl = document.getElementById("final-combined-key-input");
+      const typedKey = (inputEl ? inputEl.value : state.manualCombinedInput || "")
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, "");
+      const slotJoinedKey = buildAssembledPhrase(state.assemblyOrder).toUpperCase().replace(/\s+/g, "");
+      const expectedKey = String(state.sessionData.expectedCombinedKey || "")
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, "");
+
+      if (typedKey === expectedKey && slotJoinedKey === expectedKey) {
+        completeStage(5);
+      } else if (typedKey !== expectedKey) {
+        setFeedback(
+          "error",
+          `Yazdığınız birleştirilmiş final anahtarı, yönergedeki sıralamayla (${expectedKey}) uyuşmuyor.`
+        );
+      } else {
+        setFeedback(
+          "error",
+          "Yukarıdaki ↑ / ↓ sıralama kartlarını da yönergedeki sıraya göre hizalayın."
+        );
+      }
+    }
+
+    /**
+     * 1-4. bölümlerin cevap doğrulama işleyicisi
+     */
+    function handleStageAnswerSubmit(event, stageId) {
+      event.preventDefault();
+      if (state.isTimeExpired || !state.sessionData) return;
+
+      const stage = state.sessionData.stages.find((s) => s.id === stageId);
+      const inputEl = document.getElementById("stage-answer-input");
+      if (!stage || !inputEl) return;
+
+      const userAns = inputEl.value.trim().toUpperCase().replace(/\s+/g, "");
+      const expectedAns = String(stage.expectedAnswer || "").trim().toUpperCase().replace(/\s+/g, "");
+
+      if (!userAns) {
+        setFeedback("error", "Lütfen doğrulamak için çözüm kodunu girin.");
+        return;
+      }
+
+      if (userAns === expectedAns) {
+        completeStage(stageId);
+      } else {
+        setFeedback(
+          "error",
+          `Girilen kod "${inputEl.value.trim()}" ${stage.method} katmanı için geçerli değil. İpuçlarını veya analiz aracını kontrol edin.`
+        );
+      }
+    }
+
+    /**
+     * Bölüm 2 tek bayt XOR hesaplayıcı önizlemesi
+     */
+    function updateXorSingleBytePreview(rawHex) {
+      const out = document.getElementById("xor-single-output");
+      const stage2 = state.sessionData && state.sessionData.stages[1];
+      if (!out || !stage2) return;
+
+      const cleaned = String(rawHex || "").trim().replace(/^0x/i, "");
+      if (!/^[0-9a-fA-F]{1,2}$/.test(cleaned)) {
+        out.textContent = "Bayt giriniz...";
+        return;
+      }
+
+      const byteVal = parseInt(cleaned, 16);
+      const decodedCode = (byteVal ^ stage2.xorKeyByte) & 0xff;
+      const printable = decodedCode >= 32 && decodedCode <= 126 ? String.fromCharCode(decodedCode) : "·";
+      out.textContent = `0x${decodedCode.toString(16).toUpperCase().padStart(2, "0")} (${decodedCode}) → '${printable}'`;
+
+      stage2.xorCipherBytes.forEach((cipherByte, idx) => {
+        const cellEl = document.getElementById(`xor-cell-res-${idx}`);
+        if (cellEl && cipherByte === byteVal) {
+          cellEl.textContent = `'${printable}' (${decodedCode})`;
+        }
+      });
+    }
+
+    /**
+     * Bölüm 3 Vigenère çözücü önizlemesi
+     */
+    function updateVigenerePreview(keyVal) {
+      const out = document.getElementById("vig-output");
+      const stage3 = state.sessionData && state.sessionData.stages[2];
+      if (!out || !stage3) return;
+
+      const cleanKey = String(keyVal || "").trim().replace(/[^A-Za-z]/g, "");
+      if (!cleanKey) {
+        out.textContent = "Anahtar bekleniyor...";
+        return;
+      }
+      out.textContent = vigenereDecrypt(stage3.cipherDisplay, cleanKey);
+    }
+
+    /**
+     * Bölüm 4 SHA-256 aday karşılaştırma işleyicisi
+     */
+    function selectShaCandidate(candidateId) {
+      if (state.isTimeExpired) return;
+      state.selectedShaCandidateId = candidateId;
+      const digest = state.candidateHashes[candidateId];
+      const isMatch = Boolean(state.targetSha256 && digest === state.targetSha256);
+
+      if (isMatch) {
+        setFeedback(
+          "success",
+          "Hedef SHA-256 özetiyle eşleşen blok bulundu! Kayıt içeriğindeki ':' işaretinden sonraki bütünlük kodunu doğrulama alanına girin."
+        );
+      } else {
+        setFeedback(
+          "error",
+          "Seçilen bloğun SHA-256 özeti hedef özetle eşleşmiyor. Diğer blokları kontrol edin."
+        );
+      }
+      renderStagePanel();
+    }
+
+    /**
+     * Bölüm 5 parça sıralama kartlarını yukarı/aşağı taşır
+     */
+    function moveAssemblySlot(index, delta) {
+      if (state.isTimeExpired) return;
+      const nextIdx = index + delta;
+      if (nextIdx < 0 || nextIdx >= state.assemblyOrder.length) return;
+
+      const updated = [...state.assemblyOrder];
+      const temp = updated[index];
+      updated[index] = updated[nextIdx];
+      updated[nextIdx] = temp;
+      state.assemblyOrder = updated;
+      renderStagePanel();
+    }
+
+    /**
+     * =========================================================================
+     * SAHA KRİPTOGRAFİ & TEKNİK BAŞVURU TERMİNALİ (SEKMELİ TABLOLAR)
+     * =========================================================================
+     */
+    let activeRefTab = "ascii";
+
+    function switchReferenceTab(tabKey) {
+      activeRefTab = tabKey;
+
+      document.querySelectorAll(".ref-tab-btn").forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-ref-tab") === tabKey;
+        btn.className = `ref-tab-btn touch-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer ${
+          isCurrent
+            ? "bg-cyan-500/20 text-cyan-200 border-cyan-400/50 shadow-glowCyan"
+            : "bg-[#050814] text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200"
+        }`;
+      });
+
+      const contentEl = document.getElementById("ref-tab-content");
+      if (!contentEl) return;
+
+      if (tabKey === "ascii") {
+        // Yazdırılabilir ASCII karakterleri (32 - 126) 3 sütun halinde tablo olarak oluştur
+        const rows = [];
+        for (let code = 32; code <= 126; code++) {
+          const hex = "0x" + code.toString(16).toUpperCase().padStart(2, "0");
+          const bin = code.toString(2).padStart(8, "0");
+          const ch = code === 32 ? "BOŞLUK" : String.fromCharCode(code);
+          rows.push({ code, hex, bin, ch });
+        }
+
+        const cardsHtml = rows
+          .map(
+            (r) => `
+              <div class="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#020307] border border-slate-800/90 font-mono text-[11px]">
+                <span class="text-slate-500">${r.code}</span>
+                <span class="text-cyan-300">${r.hex}</span>
+                <span class="text-slate-400 hidden sm:inline">${r.bin}</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">${r.ch}</span>
+              </div>
+            `
+          )
+          .join("");
+
+        contentEl.innerHTML = `
+          <div class="vault-subcard p-3.5 border border-cyan-500/20 space-y-1.5">
+            <div class="font-mono text-xs font-bold text-cyan-300">ASCII &amp; HEXADECIMAL KARAKTER REFERANS TABLOSU (DEC 32 – 126)</div>
+            <p class="text-xs text-slate-400">
+              XOR işlemi sonucunda elde ettiğiniz ondalık (DEC) veya onaltılık (HEX) bayt değerinin karşısındaki ASCII karakterini bu tablodan okuyabilirsiniz.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+            ${cardsHtml}
+          </div>
+        `;
+      } else if (tabKey === "rot13") {
+        const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const pairsHtml = upper
+          .split("")
+          .map((ch, i) => {
+            const shifted = upper[(i + 13) % 26];
+            return `
+              <div class="p-2 rounded-lg bg-[#020307] border border-slate-800 text-center font-mono">
+                <div class="text-xs text-amber-300 font-bold">${ch}</div>
+                <div class="text-[10px] text-slate-600 my-0.5">↕</div>
+                <div class="text-xs text-emerald-300 font-bold">${shifted}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        contentEl.innerHTML = `
+          <div class="vault-subcard p-3.5 border border-amber-400/25 space-y-1.5">
+            <div class="font-mono text-xs font-bold text-amber-300">ROT13 ÇİFT YÖNLÜ HARF EŞLEŞME CETVELİ (+13 / -13)</div>
+            <p class="text-xs text-slate-400">
+              ROT13 simetriktir: Üstteki harfi alttakine, alttaki harfi üsttekine çevirerek hem şifreleme hem şifre çözme yapabilirsiniz. Rakamlar (0–9), boşluk ve semboller (<code class="text-slate-200">_ : | - &gt;</code>) değişmez.
+            </p>
+          </div>
+          <div class="grid grid-cols-6 sm:grid-cols-13 gap-2">
+            ${pairsHtml}
+          </div>
+        `;
+      } else if (tabKey === "xor") {
+        contentEl.innerHTML = `
+          <div class="vault-subcard p-4 border border-cyan-500/20 space-y-3">
+            <div class="font-mono text-xs font-bold text-cyan-300">XOR (ÖZEL VEYA) DOĞRULUK TABLOSU &amp; HEX → İKİLİ DÖNÜŞÜM</div>
+            <p class="text-xs text-slate-400">
+              İki bit aynı ise sonuç <strong class="text-white">0</strong>, farklı ise sonuç <strong class="text-emerald-300">1</strong> olur: <code class="text-cyan-300">P = C ⊕ K</code>.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs text-center">
+              <div class="p-2.5 rounded-lg bg-[#020307] border border-slate-800">0 ⊕ 0 = <span class="text-slate-300 font-bold">0</span></div>
+              <div class="p-2.5 rounded-lg bg-[#020307] border border-slate-800">0 ⊕ 1 = <span class="text-emerald-300 font-bold">1</span></div>
+              <div class="p-2.5 rounded-lg bg-[#020307] border border-slate-800">1 ⊕ 0 = <span class="text-emerald-300 font-bold">1</span></div>
+              <div class="p-2.5 rounded-lg bg-[#020307] border border-slate-800">1 ⊕ 1 = <span class="text-slate-300 font-bold">0</span></div>
+            </div>
+          </div>
+
+          <div class="vault-subcard p-4 space-y-2.5">
+            <div class="font-mono text-xs font-bold text-amber-300">4-BİT HEXADECIMAL → İKİLİ (NIBBLE) DÖNÜŞÜM CETVELİ</div>
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 font-mono text-xs text-center">
+              ${Array.from({ length: 16 }, (_, n) => {
+                const h = n.toString(16).toUpperCase();
+                const b = n.toString(2).padStart(4, "0");
+                return `<div class="p-2 rounded-lg bg-[#020307] border border-slate-800"><span class="text-amber-300 font-bold">${h}</span> = <span class="text-cyan-300">${b}</span></div>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="vault-subcard p-4 border border-emerald-500/20 space-y-1.5 text-xs">
+            <div class="font-mono font-bold text-emerald-300">ÖRNEK HESAPLAMA ADIMI</div>
+            <p class="text-slate-300">
+              Örneğin şifreli bayt <code class="text-amber-300">0x5A</code> (0101 1010) ve anahtar <code class="text-amber-300">0x1B</code> (0001 1011) ise:<br/>
+              <code class="text-cyan-300">01011010 ⊕ 00011011 = 01000001</code> → Ondalık <strong class="text-white">65</strong> (<code class="text-cyan-300">0x41</code>) → ASCII Tablosunda <strong class="text-emerald-300">'A'</strong>.
+            </p>
+          </div>
+        `;
+      } else if (tabKey === "vigenere") {
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+        const indexGrid = alphabet
+          .map(
+            (ch, idx) => `
+              <div class="p-1.5 rounded bg-[#020307] border border-slate-800 text-center font-mono">
+                <div class="text-xs font-bold text-white">${ch}</div>
+                <div class="text-[10px] text-cyan-300">${idx}</div>
+              </div>
+            `
+          )
+          .join("");
+
+        contentEl.innerHTML = `
+          <div class="vault-subcard p-4 border border-cyan-500/20 space-y-2">
+            <div class="font-mono text-xs font-bold text-cyan-300">VİGENÈRE ALFABE İNDEKS TABLOSU (A = 0 ... Z = 25)</div>
+            <p class="text-xs text-slate-400">
+              Şifre çözme formülü: <code class="text-emerald-300">P = (C - K + 26) mod 26</code>.
+              Burada <strong>C</strong> şifreli harfin numarası, <strong>K</strong> anahtar harfin numarasıdır. Tire (<code class="text-slate-200">-</code>) ve rakamlar anahtar sırasını ilerletmez.
+            </p>
+            <div class="grid grid-cols-7 sm:grid-cols-13 gap-1.5 pt-1">
+              ${indexGrid}
+            </div>
+          </div>
+
+          <div class="vault-subcard p-4 border border-amber-400/25 space-y-1.5 text-xs">
+            <div class="font-mono font-bold text-amber-300">ÖRNEK HESAPLAMA ADIMI</div>
+            <p class="text-slate-300">
+              Şifreli harf <strong>X</strong> (23) ve anahtar harfi <strong>K</strong> (10) ise:<br/>
+              <code class="text-cyan-300">(23 - 10 + 26) mod 26 = 13</code> → İndeks 13 karşılığı <strong class="text-emerald-300">'N'</strong> harfidir.
+            </p>
+          </div>
+        `;
+      } else if (tabKey === "python") {
+        contentEl.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Genel Python Algoritma Referans Şablonu</span>
+              <button
+                id="btn-copy-python"
+                type="button"
+                onclick="copyPythonTemplate(this)"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/30 cursor-pointer"
+              >
+                Şablonu Kopyala
+              </button>
+            </div>
+            <pre id="python-code-block" class="p-3.5 rounded-xl bg-[#020307] border border-slate-800 text-[11px] sm:text-xs font-mono text-cyan-200 overflow-x-auto leading-relaxed">import codecs, hashlib
+
+# 1. ROT13 Cozumleme Fonksiyonu
+def rot13_coz(sifreli_metin: str) -> str:
+    return codecs.encode(sifreli_metin, "rot_13")
+
+# 2. Tek Bayt XOR Cozumleme Fonksiyonu
+def xor_coz(hex_baytlar: list[int], anahtar_bayt: int) -> str:
+    return "".join(chr(b ^ anahtar_bayt) for b in hex_baytlar)
+
+# 3. Vigenere Cozumleme Fonksiyonu
+def vigenere_coz(sifreli_metin: str, anahtar: str) -> str:
+    sonuc, k_indeks = [], 0
+    anahtar = anahtar.upper()
+    for ch in sifreli_metin.upper():
+        if "A" &lt;= ch &lt;= "Z":
+            kaydirma = ord(anahtar[k_indeks % len(anahtar)]) - ord("A")
+            cozulen = chr((ord(ch) - ord("A") - kaydirma) % 26 + ord("A"))
+            sonuc.append(cozulen)
+            k_indeks += 1
+        else:
+            sonuc.append(ch)
+    return "".join(sonuc)
+
+# 4. SHA-256 Butunluk Ozeti Hesaplama
+def sha256_ozet(veri_blogu: str) -> str:
+    return hashlib.sha256(veri_blogu.encode("utf-8")).hexdigest()</pre>
+          </div>
+        `;
+      }
+    }
+
+    function copyPythonTemplate(btnEl) {
+      const block = document.getElementById("python-code-block");
+      if (!block) return;
+      const tempTextarea = document.createElement("textarea");
+      tempTextarea.value = block.textContent;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand("copy");
+        btnEl.textContent = "Kopyalandı!";
+        setTimeout(() => {
+          btnEl.textContent = "Şablonu Kopyala";
+        }, 1600);
+      } catch (err) {
+        btnEl.textContent = "Kopyalanamadı";
+      }
+      document.body.removeChild(tempTextarea);
+    }
+
+    /**
+     * =========================================================================
+     * MODAL & BUTON OLAY DİNLEYİCİLERİ
+     * =========================================================================
+     */
+    function openGuideModal(initialTab = "ascii") {
+      const modal = document.getElementById("guide-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      switchReferenceTab(initialTab);
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById("guide-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("btn-enter-vault").addEventListener("click", async () => {
+      await initializeFreshSession(true);
+      switchView("game");
+    });
+
+    document.getElementById("btn-back-home").addEventListener("click", () => switchView("landing"));
+
+    document.getElementById("btn-toggle-timer").addEventListener("click", (e) => {
+      if (state.isTimeExpired) return;
+      state.isTimerPaused = !state.isTimerPaused;
+      e.target.textContent = state.isTimerPaused ? "Devam Et" : "Duraklat";
+    });
+
+    document.getElementById("btn-simulate-timeout").addEventListener("click", () => {
+      if (!state.isVaultUnlocked && !state.isTimeExpired) {
+        triggerTimeoutLockdown();
+      }
+    });
+
+    document.getElementById("btn-reset-game").addEventListener("click", () => {
+      initializeFreshSession(true);
+    });
+
+    document.getElementById("btn-open-notes").addEventListener("click", () => openGuideModal("ascii"));
+    document.getElementById("btn-close-guide").addEventListener("click", closeGuideModal);
+
+    document.getElementById("guide-modal").addEventListener("click", (e) => {
+      if (e.target.id === "guide-modal") closeGuideModal();
+    });
+
+    /**
+     * =========================================================================
+     * SİNEMATİK NEON ENERJİ AĞI, MATRIX VERİ YAĞMURU VE HAREKETLİ YILDIZLAR (CANVAS)
+     * =========================================================================
+     */
+    (function initStarfieldCanvas() {
+      const canvas = document.getElementById("starfield-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let pulses = [];
+      let matrixDrops = [];
+      let rings = [];
+      let pointerOffsetX = 0;
+      let pointerOffsetY = 0;
+      let targetPointerX = 0;
+      let targetPointerY = 0;
+      let gridOffset = 0;
+      const matrixChars = "0123456789ABCDEF#%&*@XYZΔΩΣ";
+
+      function createStars() {
+        const isMobile = width < 768;
+        const count = isMobile ? 115 : Math.min(220, Math.max(120, Math.floor((width * height) / 6800)));
+        const palette = [
+          { fill: "rgba(34, 211, 238, 1)", glow: "#22d3ee" },
+          { fill: "rgba(217, 70, 239, 0.98)", glow: "#d946ef" },
+          { fill: "rgba(52, 211, 153, 0.98)", glow: "#34d399" },
+          { fill: "rgba(129, 140, 248, 0.98)", glow: "#818cf8" },
+        ];
+        stars = Array.from({ length: count }, () => {
+          const depth = 0.45 + Math.random() * 1.05;
+          const theme = palette[Math.floor(Math.random() * palette.length)];
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: (isMobile ? 1.8 : 1.5) + depth * 2.1,
+            vx: (Math.random() - 0.5) * 0.95 * depth,
+            vy: (Math.random() - 0.5) * 0.95 * depth,
+            twinklePhase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.035 + Math.random() * 0.045,
+            depth,
+            color: theme.fill,
+            glow: theme.glow,
+          };
+        });
+
+        const pulseCount = isMobile ? 22 : 30;
+        pulses = Array.from({ length: pulseCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          len: (isMobile ? 65 : 90) + Math.random() * 150,
+          speed: 2.5 + Math.random() * 3.8,
+          horizontal: Math.random() > 0.5,
+          color:
+            Math.random() > 0.65
+              ? "rgba(52, 211, 153, 0.72)"
+              : Math.random() > 0.5
+              ? "rgba(34, 211, 238, 0.75)"
+              : "rgba(217, 70, 239, 0.68)",
+        }));
+
+        const colSpacing = isMobile ? 26 : 30;
+        const colCount = Math.ceil(width / colSpacing);
+        matrixDrops = Array.from({ length: colCount }, (_, idx) => ({
+          x: idx * colSpacing + 8,
+          y: Math.random() * height,
+          speed: 1.15 + Math.random() * 1.85,
+          trail: 5 + Math.floor(Math.random() * 6),
+          color: idx % 3 === 0 ? "rgba(52, 211, 153, 0.28)" : "rgba(34, 211, 238, 0.25)",
+        }));
+
+        const baseScale = isMobile ? 0.65 : 1;
+        rings = [
+          { rx: 0.22, ry: 0.25, radius: 145 * baseScale, speed: 0.0085, angle: 0, color: "rgba(34, 211, 238, 0.28)", dash: [14, 9] },
+          { rx: 0.78, ry: 0.74, radius: 175 * baseScale, speed: -0.0072, angle: 1.2, color: "rgba(217, 70, 239, 0.26)", dash: [20, 11] },
+          { rx: 0.5, ry: 0.5, radius: 235 * baseScale, speed: 0.0055, angle: 2.4, color: "rgba(52, 211, 153, 0.22)", dash: [10, 14] },
+        ];
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createStars();
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("mousemove", (e) => {
+        const nx = e.clientX / Math.max(1, width) - 0.5;
+        const ny = e.clientY / Math.max(1, height) - 0.5;
+        targetPointerX = nx * 42;
+        targetPointerY = ny * 42;
+      });
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+          const nx = e.touches[0].clientX / Math.max(1, width) - 0.5;
+          const ny = e.touches[0].clientY / Math.max(1, height) - 0.5;
+          targetPointerX = nx * 48;
+          targetPointerY = ny * 48;
+        }
+      }, { passive: true });
+
+      function drawFrame() {
+        const bgGrad = ctx.createRadialGradient(
+          width * 0.5,
+          height * 0.25,
+          40,
+          width * 0.5,
+          height * 0.5,
+          Math.max(width, height) * 0.95
+        );
+        bgGrad.addColorStop(0, "#0b1938");
+        bgGrad.addColorStop(0.55, "#04091d");
+        bgGrad.addColorStop(1, "#020307");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        pointerOffsetX += (targetPointerX - pointerOffsetX) * 0.05;
+        pointerOffsetY += (targetPointerY - pointerOffsetY) * 0.05;
+
+        // Hareketli neon siber ızgara
+        gridOffset = (gridOffset + 0.75) % 40;
+        ctx.save();
+        ctx.strokeStyle = "rgba(34, 211, 238, 0.12)";
+        ctx.lineWidth = 1;
+        for (let x = gridOffset; x < width; x += 40) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+          ctx.stroke();
+        }
+        for (let y = gridOffset; y < height; y += 40) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Arka planda dönen dev neon kriptografik enerji halkaları
+        for (const r of rings) {
+          r.angle += r.speed;
+          ctx.save();
+          ctx.translate(width * r.rx + pointerOffsetX * 0.35, height * r.ry + pointerOffsetY * 0.35);
+          ctx.rotate(r.angle);
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 2;
+          ctx.setLineDash(r.dash);
+          ctx.beginPath();
+          ctx.arc(0, 0, r.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Matrix tarzı akan şifreli karakter sütunları
+        ctx.save();
+        ctx.font = "13px 'Share Tech Mono', monospace";
+        for (const drop of matrixDrops) {
+          for (let t = 0; t < drop.trail; t++) {
+            const charY = drop.y - t * 15;
+            if (charY < -20 || charY > height + 20) continue;
+            const ch = matrixChars[Math.floor((charY * 0.13 + drop.x) % matrixChars.length)];
+            ctx.fillStyle = t === 0 ? "rgba(110, 231, 183, 0.45)" : drop.color;
+            ctx.fillText(ch, drop.x, charY);
+          }
+          drop.y += drop.speed;
+          if (drop.y - drop.trail * 15 > height) {
+            drop.y = -10;
+          }
+        }
+        ctx.restore();
+
+        // Kayan neon veri ışınları
+        for (const p of pulses) {
+          ctx.save();
+          const grad = p.horizontal
+            ? ctx.createLinearGradient(p.x, p.y, p.x + p.len, p.y)
+            : ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.len);
+          grad.addColorStop(0, "transparent");
+          grad.addColorStop(0.5, p.color);
+          grad.addColorStop(1, "transparent");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          if (p.horizontal) {
+            ctx.lineTo(p.x + p.len, p.y);
+            p.x += p.speed;
+            if (p.x > width + p.len) {
+              p.x = -p.len;
+              p.y = Math.random() * height;
+            }
+          } else {
+            ctx.lineTo(p.x, p.y + p.len);
+            p.y += p.speed;
+            if (p.y > height + p.len) {
+              p.y = -p.len;
+              p.x = Math.random() * width;
+            }
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Düğümleri güncelle ve yakın düğümler arasına neon bağlantı çizgileri çek
+        const screenCoords = [];
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.twinklePhase += s.twinkleSpeed;
+
+          if (s.x < -15) s.x = width + 15;
+          if (s.x > width + 15) s.x = -15;
+          if (s.y < -15) s.y = height + 15;
+          if (s.y > height + 15) s.y = -15;
+
+          const drawX = s.x + pointerOffsetX * s.depth;
+          const drawY = s.y + pointerOffsetY * s.depth;
+          screenCoords.push({ x: drawX, y: drawY, star: s });
+        }
+
+        const linkDist = width < 640 ? 125 : 165;
+        for (let i = 0; i < screenCoords.length; i++) {
+          for (let j = i + 1; j < screenCoords.length; j++) {
+            const dx = screenCoords[i].x - screenCoords[j].x;
+            const dy = screenCoords[i].y - screenCoords[j].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < linkDist) {
+              const alpha = (1 - dist / linkDist) * 0.45;
+              ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1.3;
+              ctx.beginPath();
+              ctx.moveTo(screenCoords[i].x, screenCoords[i].y);
+              ctx.lineTo(screenCoords[j].x, screenCoords[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Parlayan neon düğüm noktaları
+        for (let i = 0; i < screenCoords.length; i++) {
+          const { x: drawX, y: drawY, star: s } = screenCoords[i];
+          const alphaFactor = 0.65 + 0.35 * Math.sin(s.twinklePhase);
+
+          ctx.save();
+          ctx.globalAlpha = alphaFactor;
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = s.glow;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(drawFrame);
+      }
+
+      resizeCanvas();
+      requestAnimationFrame(drawFrame);
+    })();
+
+    // İlk yüklemede arka planda bir dinamik oturum hazırla
+    initializeFreshSession(true);
+  </script>
+</body>
+</html>
